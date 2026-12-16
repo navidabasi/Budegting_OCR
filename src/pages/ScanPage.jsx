@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { AlertTriangle, Camera, CloudOff, FileText, Loader2, X, Lock } from 'lucide-react';
+import { AlertTriangle, Image as ImageIcon, CloudOff, FileText, Loader2, X, Lock } from 'lucide-react';
 import ReviewScreen from '../components/scan/ReviewScreen';
 import { useAppStore } from '../store/appStore';
 import { useMerchantRules, useAccounts, useCreateGroup, useCreateTransaction, useDeleteTransaction, useGroupsData, useTrips, useSettings, useTransactions } from '../data/hooks';
@@ -332,19 +332,19 @@ export default function ScanPage() {
         <main className="flex min-h-[100dvh] flex-col items-center justify-center gap-4 px-6 pb-16 text-center" aria-live="polite">
             {inputs}
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-mint text-forest-ink">{icon}</div>
-            <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
+            <h1 className="font-display text-2xl font-semibold text-ink">{title}</h1>
             {body ? <p className="max-w-sm text-sm text-ink-muted">{body}</p> : null}
             <div className="mt-2 flex w-full max-w-sm flex-col gap-2.5">{actions}</div>
         </main>
     );
     const primary = (label, onClick, icon) => (
-        <button type="button" onClick={onClick} className="flex h-14 items-center justify-center gap-2 rounded-[18px] bg-forest text-base font-semibold text-white active:scale-[0.98]">
+        <button type="button" onClick={onClick} className="flex h-14 items-center justify-center gap-2 rounded-xl bg-forest text-base font-semibold text-white active:scale-[0.98]">
             {icon}
             {label}
         </button>
     );
     const secondary = (label, onClick) => (
-        <button type="button" onClick={onClick} className="flex h-12 items-center justify-center rounded-[18px] border border-line-strong bg-surface text-sm font-semibold text-ink">
+        <button type="button" onClick={onClick} className="flex h-12 items-center justify-center rounded-xl border border-line-strong bg-surface text-sm font-semibold text-ink">
             {label}
         </button>
     );
@@ -414,7 +414,7 @@ export default function ScanPage() {
     }
 
     return shell(
-        <Camera size={26} aria-hidden="true" />,
+        <ImageIcon size={26} aria-hidden="true" />,
         t('scan.title'),
         t('scan.intro'),
         <>
@@ -432,7 +432,7 @@ export default function ScanPage() {
                     </div>
                 </div>
             ) : null}
-            {primary(t('scan.takePhoto'), () => cameraRef.current?.click(), <Camera size={20} aria-hidden="true" />)}
+            {primary(t('scan.takePhoto'), () => cameraRef.current?.click())}
             {secondary(t('scan.chooseFile'), () => galleryRef.current?.click())}
             <button type="button" onClick={() => navigate(-1)} className="flex h-11 items-center justify-center gap-1 text-sm font-semibold text-ink-muted">
                 <X size={14} aria-hidden="true" />

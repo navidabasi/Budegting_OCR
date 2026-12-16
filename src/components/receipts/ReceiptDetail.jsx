@@ -183,7 +183,7 @@ export default function ReceiptDetail({ receipt, onUpdate, onDelete, embedded = 
                 {type === 'expense' ? (
                     <section className={`${card} flex flex-col gap-2 px-4 py-3`}>
                         <div className="flex items-baseline justify-between">
-                            <span className={cap}>{t('quickAdd.categoryLabel').split(' · ')[0]}</span>
+                            <span className={cap}>{t('common.labels.category')}</span>
                         </div>
                         {sameMerchantCount > 1 ? (
                             <p className="text-xs text-ink-muted" data-testid="applies-hint">

@@ -2,7 +2,7 @@ import { Delete } from 'lucide-react';
 import { useTranslation } from '../../languages/useTranslation';
 
 const keyClass =
-    'h-14 rounded-2xl bg-surface font-mono text-2xl font-medium text-ink shadow-[0_1px_2px_rgba(16,33,27,.06)] transition-transform active:scale-95 active:bg-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-ink dark:ring-1 dark:ring-line';
+    'h-12 sm:h-14 rounded-xl bg-surface font-mono text-2xl font-medium text-ink shadow-[0_1px_2px_rgba(16,33,27,.06)] transition-transform active:scale-95 active:bg-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-ink dark:ring-1 dark:ring-line';
 
 /**
  * In-app keypad. 4 columns; Save spans two rows in the thumb zone (bottom right).
@@ -16,7 +16,7 @@ export default function Keypad({ onKey, onSave, saveLabel, saveDisabled, decimal
         </button>
     );
     return (
-        <div dir="ltr" className="grid shrink-0 grid-cols-4 gap-2 px-5 pt-2" data-testid="keypad">
+        <div dir="ltr" className="grid shrink-0 grid-cols-[repeat(3,minmax(0,1fr))_minmax(76px,1fr)] gap-2 px-5 pt-2" data-testid="keypad">
             {num('1')}
             {num('2')}
             {num('3')}
@@ -36,7 +36,7 @@ export default function Keypad({ onKey, onSave, saveLabel, saveDisabled, decimal
                 type="button"
                 onClick={onSave}
                 disabled={saveDisabled}
-                className="row-span-2 flex items-center justify-center rounded-2xl bg-forest text-base font-semibold text-white transition-transform active:scale-95 disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-ink"
+                className="row-span-2 flex items-center justify-center rounded-xl bg-forest text-sm sm:text-base font-semibold text-white transition-transform active:scale-95 disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-ink"
             >
                 {saveLabel}
             </button>

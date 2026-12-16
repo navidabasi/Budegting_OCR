@@ -88,15 +88,14 @@ See `docs/IMPROVEMENT_PLAN.md` for the approved improvement plan.
 
 ### Adding Receipts
 
-1. Tap the green **+** button in the bottom navigation
-2. Choose one of three options:
-   - **Take Photo**: Capture receipt with camera
-   - **Upload Image**: Select image from device
-   - **Enter Manually**: Type receipt details
+1. Tap **+** to open Quick Add.
+2. Enter an amount and merchant, or select **Photo** to take a picture or import an image or PDF.
+3. Check the category. Quick Add and scan review show three shortcuts based on suggestions and usage. **All categories** searches the full list, including your custom categories. Your choice stays selected if you edit the merchant.
+4. Review the details and tap **Save**.
 
 ### Managing Receipts
 
-- View all receipts on the Receipts page
+- View all receipts in **Activity**
 - Tap a receipt to view details
 - Edit or delete receipts from the detail page
 - Search receipts by merchant, category, or notes

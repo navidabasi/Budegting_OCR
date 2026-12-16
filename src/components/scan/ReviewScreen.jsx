@@ -13,11 +13,11 @@ import { reconcile, uncertainFields } from '../../utils/receiptItems';
 import { suggestGroupFor } from '../../utils/groupStats';
 import { useTranslation } from '../../languages/useTranslation';
 import { decimalSeparator, formatAmount, formatMoney, localeFor } from '../../utils/format';
-import { rankCategories } from '../../utils/quickAdd';
+import ReceiptCategoryPicker from '../receipts/ReceiptCategoryPicker';
 import DateField from '../ui/DateField';
 import { useKeyboardOpen } from '../../hooks/useKeyboardOpen';
 
-const lbl = 'text-[11px] font-semibold uppercase tracking-wider text-ink-muted';
+const lbl = 'text-xs font-semibold text-ink-muted';
 const fieldBox = (check) =>
     `flex min-w-0 flex-col gap-1 rounded-[14px] border bg-surface px-3.5 py-2.5 ${check ? 'border-warn-edge shadow-[inset_4px_0_0_rgb(var(--c-warn-edge))]' : 'border-line'}`;
 
@@ -25,12 +25,11 @@ const fieldBox = (check) =>
  * Scan review (docs/design/ScanReview.dc.html). Controlled by ScanPage: `form` + `onChange`.
  */
 export default function ReviewScreen({ result, form, onChange, imageUrl, accounts, groups, trips = [], categoryNames, transactions, rules = [], onCreateGroup, onSave, onManual, onRescan, onBack, saving, matches = [], onAttach, customSubcategories = {}, onAddSubcategory }) {
-    const { t, languageCode, localizeCategory } = useTranslation();
+    const { t, languageCode } = useTranslation();
     const keyboard = useKeyboardOpen();
     const [viewer, setViewer] = useState(false);
     const [itemsOpen, setItemsOpen] = useState(false);
     const [moreOpen, setMoreOpen] = useState(false);
-    const [allCats, setAllCats] = useState(false);
     const [splitOpen, setSplitOpen] = useState(false);
 
     const locale = localeFor(languageCode, form.currency);
@@ -56,8 +55,6 @@ export default function ReviewScreen({ result, form, onChange, imageUrl, account
         set(patch, 'merchant');
     };
 
-    const ranked = useMemo(() => rankCategories({ suggested: form.suggested, transactions, names: categoryNames, limit: 4 }), [form.suggested, transactions, categoryNames]);
-    const catChips = allCats ? ranked.all : ranked.top;
     const totalCheckText = items.length > 0 && Math.abs(sum - totalNum) > 0.005 ? t('scan.checkItemsAddUp', { sum: formatAmount(sum, { locale }) }) : t('scan.checkThis');
     const merchant = form.merchant.trim();
     const saveLabel = merchant ? t('scan.saveAt', { amount: formatMoney(totalNum, form.currency, locale), merchant }) : t('scan.save', { amount: formatMoney(totalNum, form.currency, locale) });
@@ -76,7 +73,7 @@ export default function ReviewScreen({ result, form, onChange, imageUrl, account
             <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             <div className="flex items-center justify-between px-3 pt-[max(env(safe-area-inset-top),16px)] pb-1.5">
                 <IconButton label={t('common.actions.back')} icon={ChevronLeft} size={22} onClick={onBack} />
-                <h1 className="font-display text-[17px] font-bold text-ink">{t('scan.reviewTitle')}</h1>
+                <h1 className="font-display text-[17px] font-semibold text-ink">{t('scan.reviewTitle')}</h1>
                 <button type="button" onClick={onRescan} className="h-11 px-3 text-sm font-semibold text-forest-ink">
                     {t('scan.rescan')}
                 </button>
@@ -139,24 +136,14 @@ export default function ReviewScreen({ result, form, onChange, imageUrl, account
                     </div>
                 ) : null}
 
-                <div className="flex flex-col gap-2">
-                    <span className={lbl}>{t('scan.categoryLabel')}</span>
-                    {allCats ? (
-                        <div className="flex flex-wrap gap-2">
-                            {catChips.map((n) => (
-                                <Chip key={n} size="sm" selected={form.category === n} onClick={() => set({ category: n, categoryTouched: true })}>{localizeCategory(n)}</Chip>
-                            ))}
-                            <Chip size="sm" aria-expanded="true" onClick={() => setAllCats(false)}>{t('quickAdd.categoryLess')}</Chip>
-                        </div>
-                    ) : (
-                        <ChipRow>
-                            {catChips.map((n) => (
-                                <Chip key={n} size="sm" selected={form.category === n} onClick={() => set({ category: n, categoryTouched: true })}>{localizeCategory(n)}</Chip>
-                            ))}
-                            {ranked.all.length > catChips.length ? <Chip size="sm" aria-expanded="false" onClick={() => setAllCats(true)}>{t('quickAdd.categoryMore')}</Chip> : null}
-                        </ChipRow>
-                    )}
-                </div>
+                <ReceiptCategoryPicker
+                    names={categoryNames}
+                    transactions={transactions}
+                    value={form.category}
+                    suggested={form.suggested}
+                    touched={form.categoryTouched}
+                    onChange={(category) => set({ category, categoryTouched: true })}
+                />
 
                 {items.length > 0 ? (
                     <div className="rounded-[14px] border border-line bg-surface">

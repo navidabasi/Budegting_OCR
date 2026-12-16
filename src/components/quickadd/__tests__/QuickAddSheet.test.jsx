@@ -42,6 +42,33 @@ const press = async (...labels) => {
 };
 
 describe('QuickAddSheet', () => {
+    it('offers one photo entry point and saves a category picked by its localized name after a merchant edit', async () => {
+        const onScan = vi.fn();
+        const root = await mount(<QuickAddSheet open onClose={() => {}} onScan={onScan} />);
+        const picker = document.querySelector('[data-testid="receipt-category"]');
+        expect(picker.querySelectorAll('button[aria-pressed]')).toHaveLength(3);
+        expect(document.querySelector('svg.lucide-camera')).toBeNull();
+        await act(async () => fireEvent.click(document.querySelector('[data-testid="quickadd-photo"]')));
+        expect(onScan).toHaveBeenCalledWith();
+
+        await press('5');
+        await act(async () => fireEvent.click(picker.querySelector('[aria-haspopup="dialog"]')));
+        const search = document.querySelector('input[type="search"]');
+        const list = search.closest('[role="dialog"]');
+        await act(async () => fireEvent.change(search, { target: { value: 'xyzabc' } }));
+        expect(list.querySelector('[role="status"]')).toBeTruthy();
+        await act(async () => fireEvent.change(search, { target: { value: 'SALUTE' } }));
+        const matches = list.querySelectorAll('button[aria-pressed]');
+        expect(matches).toHaveLength(1);
+        await act(async () => fireEvent.click(matches[0]));
+        await act(async () => fireEvent.change(document.querySelector('#qa-merchant'), { target: { value: 'Lidl' } }));
+        expect(picker.querySelector('[aria-pressed="true"]').textContent).toBe('Salute');
+        await press('Salva');
+        await act(async () => new Promise((resolve) => setTimeout(resolve, 80)));
+        expect(await listTransactions('u1')).toMatchObject([{ merchant: 'Lidl', category: 'Health', total: 5 }]);
+        await act(async () => root.unmount());
+    });
+
     it('amount-first save: keypad with comma decimal, recent merchant chip, undo toast removes the transaction', async () => {
         await saveSettings('u1', { defaultCurrency: 'EUR', languageCode: 'it' });
         const today = new Date().toISOString().slice(0, 10);

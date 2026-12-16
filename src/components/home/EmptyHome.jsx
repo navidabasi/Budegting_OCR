@@ -1,4 +1,4 @@
-import { Camera, PenLine, Sparkles } from 'lucide-react';
+import { Image as ImageIcon, PenLine, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppStore } from '../../store/appStore';
 import { useDemoData } from '../../data/hooks';
@@ -16,8 +16,8 @@ export default function EmptyHome() {
         <section className="flex flex-col items-center gap-4 rounded-3xl bg-surface px-5 py-8 text-center shadow-[0_1px_2px_rgba(16,33,27,.06)] dark:shadow-none dark:ring-1 dark:ring-line" data-testid="empty-home">
             <h2 className="font-display text-2xl font-bold text-ink">{t('home.emptyTitle')}</h2>
             <p className="max-w-xs text-sm text-ink-muted">{t('home.emptyBody')}</p>
-            <button type="button" onClick={() => navigate('/scan?source=camera')} className={`${btn} bg-forest text-white`}>
-                <Camera size={20} aria-hidden="true" />
+            <button type="button" onClick={() => navigate('/scan')} className={`${btn} bg-forest text-white`}>
+                <ImageIcon size={20} aria-hidden="true" />
                 {t('home.scan')}
             </button>
             <button type="button" onClick={() => openQuickAdd()} className={`${btn} border border-line-strong bg-surface text-ink`}>

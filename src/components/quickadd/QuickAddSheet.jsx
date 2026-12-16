@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Calendar, Camera, ChevronDown, Image as ImageIcon, X } from 'lucide-react';
+import { Calendar, ChevronDown, Image as ImageIcon, X } from 'lucide-react';
 import { Chip, ChipRow, IconButton, Segmented, Sheet, formatDateLabel } from '../ui';
+import ReceiptCategoryPicker from '../receipts/ReceiptCategoryPicker';
 import Keypad from './Keypad';
 import MoreSection from './MoreSection';
 import SplitSheet from '../receipts/SplitSheet';
@@ -28,7 +29,7 @@ import { getScanPrefs } from '../../utils/scanPrefs';
 import { useTranslation } from '../../languages/useTranslation';
 import { decimalSeparator, formatAmount, formatMoney, localeFor } from '../../utils/format';
 import { displayExpression, evaluate, expressionFromNumber, keyFromEvent, pressKey } from '../../utils/amountInput';
-import { categoryForMerchant, dateKey, getLastAccountId, rankCategories, recentMerchants, setLastAccountId } from '../../utils/quickAdd';
+import { dateKey, getLastAccountId, recentMerchants, setLastAccountId } from '../../utils/quickAdd';
 import { queueImage, requestImageFlush } from '../../data/images';
 import { deleteDraft, isMeaningfulQuickAddDraft, saveDraft } from '../../data/drafts';
 import { useDraft } from '../../data/syncHooks';
@@ -39,12 +40,13 @@ import { itemsToRows, mergeEditedItems, serializeItems } from '../../utils/recei
 import { confirmedPatch } from '../../utils/fx';
 import { useKeyboardOpen } from '../../hooks/useKeyboardOpen';
 
-const labelClass = 'text-xs font-semibold uppercase tracking-wider text-ink-muted';
+const labelClass = 'text-xs font-semibold text-ink-muted';
 const newId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const emptyMore = () => ({ items: [], notes: '', groupId: null, groupName: null, tags: [], splitData: null, recurringData: null, planned: false, currency: 'EUR', charged: '' });
 
 function initialState(preset, defaultCurrency) {
     const src = preset?.transaction || preset?.initial || null;
+    const category = src?.transactionType && src.transactionType !== 'expense' ? '' : src?.category || '';
     const more = emptyMore();
     more.currency = src?.currency || defaultCurrency || 'EUR';
     if (src) {
@@ -63,8 +65,8 @@ function initialState(preset, defaultCurrency) {
         type: src?.transactionType || 'expense',
         expr: expressionFromNumber(src?.total),
         merchant: src?.merchant || '',
-        category: src?.category || '',
-        categoryTouched: !!src?.category,
+        category,
+        categoryTouched: !!category,
         date: src?.date ? String(src.date).slice(0, 10) : dateKey(0),
         accountId: src?.accountId || null,
         toAccountId: src?.toAccountId || null,
@@ -72,7 +74,6 @@ function initialState(preset, defaultCurrency) {
         tripDetached: false,
         more,
         showMore: false,
-        showAllCategories: false,
     };
 }
 
@@ -85,7 +86,7 @@ export function draftSummary(state, t, locale) {
 
 /** Quick Add bottom sheet (docs/design/QuickAdd.dc.html). Amount first, everything else optional. */
 export default function QuickAddSheet({ open, onClose, preset, onScan }) {
-    const { t, languageCode, localizeCategory } = useTranslation();
+    const { t, languageCode } = useTranslation();
     const currentUser = useAppStore((s) => s.currentUser);
     const showToast = useAppStore((s) => s.showToast);
     const { defaultCurrency } = useSettings();
@@ -140,7 +141,7 @@ export default function QuickAddSheet({ open, onClose, preset, onScan }) {
     const flushDraft = useCallback(() => {
         const s = stateRef.current;
         if (!userId || editing || !isMeaningfulQuickAddDraft(s)) return;
-        saveDraft({ userId, kind: 'quickadd', data: { state: { ...s, showAllCategories: false }, txId: txIdRef.current }, blob: preset?.image || draftImage });
+        saveDraft({ userId, kind: 'quickadd', data: { state: s, txId: txIdRef.current }, blob: preset?.image || draftImage });
     }, [userId, editing, preset, draftImage]);
     useEffect(() => {
         if (!open || editing || savingRef.current) return undefined;
@@ -187,19 +188,20 @@ export default function QuickAddSheet({ open, onClose, preset, onScan }) {
         if (!state.merchant.trim()) return null;
         return suggestForMerchant({ merchant: state.merchant, rules, transactions, names });
     }, [state.merchant, transactions, rules, names]);
-    const ranked = useMemo(() => rankCategories({ suggested, transactions, names, limit: 4 }), [suggested, transactions, names]);
     const merchantChips = useMemo(() => recentMerchants(transactions, { type: state.type === 'income' ? 'income' : 'expense' }), [transactions, state.type]);
 
     // Auto-pick the suggested category until the user chooses one
     useEffect(() => {
         if (state.categoryTouched || state.type !== 'expense') return;
-        if (suggested && suggested !== state.category) setState((s) => ({ ...s, category: suggested }));
+        if ((suggested || '') !== state.category) setState((s) => ({ ...s, category: suggested || '' }));
     }, [suggested, state.categoryTouched, state.type, state.category]);
 
     const set = (patch) => setState((s) => ({ ...s, ...patch }));
     const press = (key) => setState((s) => ({ ...s, expr: pressKey(s.expr, key) }));
 
     const onPanelKeyDown = (e) => {
+        // React also bubbles key events from the category sheet's portal.
+        if (!e.currentTarget.contains(e.target)) return;
         const tag = e.target.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
         const k = keyFromEvent(e.key);
@@ -296,7 +298,6 @@ export default function QuickAddSheet({ open, onClose, preset, onScan }) {
     const today = dateKey(0);
     const yesterday = dateKey(1);
     const customDate = state.date !== today && state.date !== yesterday;
-    const catChips = state.showAllCategories ? ranked.all : ranked.top;
     const typeOptions = [
         { value: 'expense', label: t('quickAdd.expense') },
         { value: 'income', label: t('quickAdd.income'), tone: 'income' },
@@ -323,9 +324,16 @@ export default function QuickAddSheet({ open, onClose, preset, onScan }) {
         <Sheet open={open} onClose={closeSheet} label={editing ? t('quickAdd.editTitle') : t('quickAdd.title')} className="!max-h-[96dvh]">
             <div className="flex min-h-0 flex-1 flex-col" onKeyDown={onPanelKeyDown}>
                 <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-2">
-                    <div className="flex flex-col gap-3.5">
+                    <div className="flex flex-col gap-3">
                         <div className="flex items-center justify-between gap-3">
-                            <span className="text-[13px] font-semibold uppercase tracking-wider text-ink-muted">{editing ? t('quickAdd.editTitle') : t('quickAdd.title')}</span>
+                            <span className="min-w-0 flex-1 font-display text-lg font-semibold leading-tight max-[359px]:text-base text-ink">{editing ? t('quickAdd.editTitle') : t('quickAdd.title')}</span>
+                            {!editing && onScan ? (
+                                <button type="button" onClick={() => { flushDraft(); onScan(); }} aria-label={t('quickAdd.photoAction')} data-testid="quickadd-photo"
+                                    className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-line-strong bg-surface px-3 text-sm font-semibold text-forest-ink transition-colors hover:bg-mint">
+                                    <ImageIcon size={18} aria-hidden="true" />
+                                    {t('quickAdd.photo')}
+                                </button>
+                            ) : null}
                             <IconButton label={t('common.actions.close')} icon={X} onClick={closeSheet} data-testid="quickadd-close" />
                         </div>
                         {!editing && savedDraft?.data?.state && !isMeaningfulQuickAddDraft(state) ? (
@@ -344,15 +352,7 @@ export default function QuickAddSheet({ open, onClose, preset, onScan }) {
                                 </button>
                             </div>
                         ) : null}
-                        <div className="flex items-center justify-between gap-3">
-                            <Segmented options={typeOptions} value={state.type} onChange={(type) => set({ type, categoryTouched: type === 'expense' ? state.categoryTouched : false })} ariaLabel={t('quickAdd.type')} />
-                            {!editing && onScan ? (
-                                <div className="flex gap-2">
-                                    <IconButton label={t('quickAdd.scanCamera')} variant="primary" icon={Camera} className="!h-11 !w-11 !rounded-[14px]" onClick={() => onScan('camera')} />
-                                    <IconButton label={t('quickAdd.scanGallery')} variant="surface" icon={ImageIcon} className="!rounded-[14px] border border-line-strong" onClick={() => onScan('gallery')} />
-                                </div>
-                            ) : null}
-                        </div>
+                        <Segmented fill options={typeOptions} value={state.type} onChange={(type) => set({ type })} ariaLabel={t('quickAdd.type')} />
 
                         <div
                             role="status"
@@ -407,7 +407,7 @@ export default function QuickAddSheet({ open, onClose, preset, onScan }) {
                                             <Chip
                                                 key={m}
                                                 selected={state.merchant.trim().toLowerCase() === m.toLowerCase()}
-                                                onClick={() => set({ merchant: m, category: state.type === 'expense' && !state.categoryTouched ? categoryForMerchant(transactions, m) || state.category : state.category })}
+                                                onClick={() => set({ merchant: m })}
                                             >
                                                 {m}
                                             </Chip>
@@ -418,28 +418,14 @@ export default function QuickAddSheet({ open, onClose, preset, onScan }) {
                         )}
 
                         {state.type === 'expense' ? (
-                            <div className="flex flex-col gap-2">
-                                <span className={labelClass}>{t('quickAdd.categoryLabel')}</span>
-                                {state.showAllCategories ? (
-                                    <div className="flex flex-wrap gap-2">
-                                        {catChips.map((n) => (
-                                            <Chip key={n} selected={state.category === n} tone={n === suggested ? 'suggested' : 'default'} onClick={() => set({ category: n, categoryTouched: true })}>
-                                                {localizeCategory(n)}
-                                            </Chip>
-                                        ))}
-                                        <Chip aria-expanded="true" onClick={() => set({ showAllCategories: false })}>{t('quickAdd.categoryLess')}</Chip>
-                                    </div>
-                                ) : (
-                                    <ChipRow>
-                                        {catChips.map((n) => (
-                                            <Chip key={n} selected={state.category === n} tone={n === suggested ? 'suggested' : 'default'} onClick={() => set({ category: n, categoryTouched: true })}>
-                                                {localizeCategory(n)}
-                                            </Chip>
-                                        ))}
-                                        {ranked.all.length > catChips.length ? <Chip aria-expanded="false" onClick={() => set({ showAllCategories: true })}>{t('quickAdd.categoryMore')}</Chip> : null}
-                                    </ChipRow>
-                                )}
-                            </div>
+                            <ReceiptCategoryPicker
+                                names={names}
+                                transactions={transactions}
+                                value={state.category}
+                                suggested={suggested}
+                                touched={state.categoryTouched}
+                                onChange={(category) => set({ category, categoryTouched: true })}
+                            />
                         ) : null}
 
                         <ChipRow>

@@ -3,7 +3,7 @@ import { useAppStore } from '../../store/appStore';
 import QuickAddSheet from '../quickadd/QuickAddSheet';
 import ErrorBoundary from '../common/ErrorBoundary';
 
-/** Host for the add flow: the FAB opens Quick Add; its camera/gallery shortcuts open the scan flow (/scan). */
+/** Host for the add flow: the FAB opens Quick Add; its photo button opens the scan flow (/scan). */
 export default function AddReceiptModal() {
     const navigate = useNavigate();
     const open = useAppStore((state) => state.addReceiptModalOpen);
@@ -16,9 +16,9 @@ export default function AddReceiptModal() {
                 open={open}
                 onClose={() => setOpen(false)}
                 preset={preset}
-                onScan={(source) => {
+                onScan={() => {
                     setOpen(false);
-                    navigate(`/scan?source=${source}`);
+                    navigate('/scan');
                 }}
             />
         </ErrorBoundary>
