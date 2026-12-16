@@ -96,7 +96,6 @@ export const de = {
         },
         login: {
             ...en.auth.login,
-            title: 'Belegmanager',
             subtitle: 'Bei deinem Konto anmelden',
             signIn: 'Anmelden',
             signingIn: 'Anmeldung...',
@@ -1444,7 +1443,7 @@ export const de = {
         },
         about: {
             title: "Über",
-            name: "Where my money went? Ausgaben verfolgen, Belege scannen, sehen wohin das Geld geht.",
+            name: "Quanto · Ausgaben verfolgen, Belege scannen, sehen wohin das Geld geht.",
             privacy: "Datenschutz",
             terms: "Bedingungen",
         },
@@ -1815,7 +1814,6 @@ export const de = {
     // @i18n:end opp
     // @i18n:begin home
     home: {
-        eyebrow: "Wohin mein Geld ging",
         spentSoFar: "Bisher ausgegeben",
         spentInMonth: "Ausgegeben",
         dateLeft: "{{date}} · noch {{count}} Tage",

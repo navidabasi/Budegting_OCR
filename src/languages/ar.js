@@ -98,7 +98,6 @@ export const ar = {
         },
         login: {
             ...en.auth.login,
-            title: 'مدير الإيصالات',
             subtitle: 'سجّل الدخول إلى حسابك',
             signIn: 'تسجيل الدخول',
             signingIn: 'جاري تسجيل الدخول...',
@@ -1472,7 +1471,7 @@ export const ar = {
         },
         about: {
             title: "حول",
-            name: "Where my money went؟ تتبّع الإنفاق وامسح الإيصالات وشاهد أين يذهب مالك.",
+            name: "Quanto · تتبّع الإنفاق وامسح الإيصالات وشاهد أين يذهب مالك.",
             privacy: "الخصوصية",
             terms: "الشروط",
         },
@@ -1843,7 +1842,6 @@ export const ar = {
     // @i18n:end opp
     // @i18n:begin home
     home: {
-        eyebrow: "أين ذهب مالي",
         spentSoFar: "المنفق حتى الآن",
         spentInMonth: "المنفق",
         dateLeft: "{{date}} · متبقٍ {{count}} يومًا",

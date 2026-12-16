@@ -1,7 +1,7 @@
 export const en = {
     common: {
         pickDate: "Pick a date",
-        appName: 'Receipt Manager',
+        appName: 'Quanto',
         actions: {
             save: 'Save',
             cancel: 'Cancel',
@@ -67,7 +67,6 @@ export const en = {
     },
     auth: {
         landing: {
-            title: 'Where My Money Went?',
             subtitle: 'Scan a receipt, check your budget and see how much you can spend today.',
             signIn: 'Sign in',
             createAccount: 'Create account',
@@ -89,7 +88,6 @@ export const en = {
             },
         },
         login: {
-            title: 'Where My Money Went?',
             subtitle: 'Sign in to your account',
             signIn: 'Sign in',
             signingIn: 'Signing in...',
@@ -672,10 +670,10 @@ export const en = {
         },
         installPrompt: {
             iosTitle: 'Add To Home Screen',
-            iosBody: 'Install "Where my money went?" on your iPhone or iPad for quicker access and offline use.',
+            iosBody: 'Install "Quanto" on your iPhone or iPad for quicker access and offline use.',
             androidTitleReady: 'Install On Android',
             androidTitleManual: 'Add To Home Screen',
-            androidBodyReady: 'Add "Where my money went?" to your Android home screen for faster access and offline use.',
+            androidBodyReady: 'Add "Quanto" to your Android home screen for faster access and offline use.',
             androidBodyManual: 'If the install button is not available, use Chrome menu > "Add to Home screen".',
             desktopTitle: 'Install On This Computer',
             desktopBody: 'Create an installed desktop app for faster access and offline use.',
@@ -1595,7 +1593,7 @@ export const en = {
         },
         about: {
             title: "About",
-            name: "Where my money went? Track spending, scan receipts, see where it goes.",
+            name: "Quanto · Track spending, scan receipts, see where it goes.",
             privacy: "Privacy",
             terms: "Terms",
         },
@@ -1966,7 +1964,6 @@ export const en = {
     // @i18n:end opp
     // @i18n:begin home
     home: {
-        eyebrow: "Where my money went",
         spentSoFar: "Spent so far",
         spentInMonth: "Spent",
         dateLeft: "{{date}} · {{count}} days left",

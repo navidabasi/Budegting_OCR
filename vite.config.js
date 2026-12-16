@@ -29,8 +29,8 @@ export default defineConfig({
             filename: 'sw.js',
             includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg', 'pwa-maskable-192x192.png', 'pwa-maskable-512x512.png'],
             manifest: {
-                name: 'Where my money went?',
-                short_name: 'Where my money went?',
+                name: 'Quanto',
+                short_name: 'Quanto',
                 description: 'Track where your money goes with receipt scanning and expense management',
                 theme_color: '#00573F',
                 background_color: '#F4F6F3',

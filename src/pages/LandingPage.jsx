@@ -1,6 +1,7 @@
 import { Cloud, LineChart, ScanLine, WifiOff } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { monthLabel } from '../hooks/useMoney';
+import AppLogo from '../components/common/AppLogo';
 import MonthReceipt from '../components/home/MonthReceipt';
 import { useTranslation } from '../languages/useTranslation';
 
@@ -26,9 +27,7 @@ export default function LandingPage() {
         <main className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center gap-10 px-5 py-10 text-ink sm:px-8 sm:py-16 lg:gap-16">
             <section className="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
                 <div>
-                    <h1 className="text-balance font-display text-4xl font-semibold leading-tight tracking-tight lg:text-6xl">
-                        {t('auth.landing.title')}
-                    </h1>
+                    <h1><AppLogo className="w-56 lg:w-72" /></h1>
                     <p className="mt-4 max-w-md text-pretty text-lg text-ink-muted">{t('auth.landing.subtitle')}</p>
                     <div className="mt-6 flex flex-wrap gap-3">
                         <Link to="/login" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-forest px-6 font-semibold text-white transition-colors hover:bg-primary-700">
@@ -68,7 +67,7 @@ export default function LandingPage() {
                     <a href="/privacy.html" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">{t('auth.landing.privacy')}</a>
                     <a href="/terms.html" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">{t('auth.landing.terms')}</a>
                 </div>
-                <p>&copy; 2024 Where My Money Went? {t('auth.landing.rights')}</p>
+                <p>&copy; 2024 <bdi>{t('common.appName')}</bdi> {t('auth.landing.rights')}</p>
             </footer>
         </main>
     );

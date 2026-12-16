@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+  <title>Receipt and spending trend</title>
+  <rect width="100" height="100" rx="22" fill="#00573F"/>
+  <g transform="rotate(-8 50 50)">
+    <path fill="#FFFDF4" fill-rule="evenodd" d="M21 24Q21 17 28 17H72Q79 17 79 24V46L59 62L45 51L21 70ZM34 28a3 3 0 0 0 0 6h18a3 3 0 0 0 0-6ZM65 27.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7ZM34 39a3 3 0 0 0 0 6h11a3 3 0 0 0 0-6Z"/>
+    <path fill="#84F2BD" d="M21 78L45 59L59 70L79 54V76Q79 82 73 82H27Q21 82 21 78Z"/>
+  </g>
+</svg>

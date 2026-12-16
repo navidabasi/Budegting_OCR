@@ -96,7 +96,6 @@ export const it = {
         },
         login: {
             ...en.auth.login,
-            title: 'Gestione Scontrini',
             subtitle: 'Accedi al tuo account',
             signIn: 'Accedi',
             signingIn: 'Accesso in corso...',
@@ -1444,7 +1443,7 @@ export const it = {
         },
         about: {
             title: "Informazioni",
-            name: "Where my money went? Monitora le spese, scansiona gli scontrini, scopri dove va il denaro.",
+            name: "Quanto · Monitora le spese, scansiona gli scontrini, scopri dove va il denaro.",
             privacy: "Privacy",
             terms: "Termini",
         },
@@ -1815,7 +1814,6 @@ export const it = {
     // @i18n:end opp
     // @i18n:begin home
     home: {
-        eyebrow: "Dove sono andati i miei soldi",
         spentSoFar: "Speso finora",
         spentInMonth: "Speso",
         dateLeft: "{{date}} · {{count}} giorni rimasti",

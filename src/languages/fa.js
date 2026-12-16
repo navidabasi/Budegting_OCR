@@ -98,7 +98,6 @@ export const fa = {
         },
         login: {
             ...en.auth.login,
-            title: 'مدیریت رسید',
             subtitle: 'به حساب خود وارد شوید',
             signIn: 'ورود',
             signingIn: 'در حال ورود...',
@@ -1490,7 +1489,7 @@ export const fa = {
         },
         about: {
             title: "درباره",
-            name: "Where my money went؟ خرج را دنبال کنید، رسید اسکن کنید و ببینید پول کجا می‌رود.",
+            name: "Quanto · خرج را دنبال کنید، رسید اسکن کنید و ببینید پول کجا می‌رود.",
             privacy: "حریم خصوصی",
             terms: "شرایط",
         },
@@ -1861,7 +1860,6 @@ export const fa = {
     // @i18n:end opp
     // @i18n:begin home
     home: {
-        eyebrow: "پولم کجا رفت",
         spentSoFar: "تاکنون خرج شده",
         spentInMonth: "خرج‌شده",
         dateLeft: "{{date}} · {{count}} روز مانده",

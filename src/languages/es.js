@@ -96,7 +96,6 @@ export const es = {
         },
         login: {
             ...en.auth.login,
-            title: 'Gestor de Recibos',
             subtitle: 'Inicia sesión en tu cuenta',
             signIn: 'Iniciar sesión',
             signingIn: 'Iniciando sesión...',
@@ -1331,7 +1330,7 @@ export const es = {
         },
         about: {
             title: "Acerca de",
-            name: "Where my money went? Controla gastos, escanea recibos y ve adónde va tu dinero.",
+            name: "Quanto · Controla gastos, escanea recibos y ve adónde va tu dinero.",
             privacy: "Privacidad",
             terms: "Términos",
         },
@@ -1702,7 +1701,6 @@ export const es = {
     // @i18n:end opp
     // @i18n:begin home
     home: {
-        eyebrow: "Adónde fue mi dinero",
         spentSoFar: "Gastado hasta ahora",
         spentInMonth: "Gastado",
         dateLeft: "{{date}} · quedan {{count}} días",

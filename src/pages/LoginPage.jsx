@@ -69,10 +69,7 @@ export default function LoginPage() {
     };
 
     return (
-        <AuthLayout
-            title={t('auth.landing.title')}
-            subtitle={t('auth.login.subtitle')}
-        >
+        <AuthLayout title={t('auth.login.subtitle')}>
             <Card>
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                     <Input

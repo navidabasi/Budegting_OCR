@@ -125,6 +125,7 @@ describe('App smoke (offline, local mirror)', () => {
     it('renders the landing page when signed out', async () => {
         useAppStore.setState({ currentUser: null, isAuthenticated: false });
         const { el, root } = await renderApp('/');
+        expect(el.querySelector('h1 img')?.alt).toBe('Quanto');
         expect(el.querySelector('figure [data-testid="month-receipt"]')).toBeTruthy();
         expect(el.querySelector('figcaption').textContent).toContain('December 2026');
         expect(el.querySelector('a[href="/login"]')).toBeTruthy();

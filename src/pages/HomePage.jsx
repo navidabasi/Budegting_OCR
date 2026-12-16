@@ -1,5 +1,6 @@
 import { Suspense, lazy, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import AppLogo from '../components/common/AppLogo';
 import ConversionNote from '../components/common/ConversionNote';
 import { Plane, Settings } from 'lucide-react';
 import { IconButton, PeriodSwitcher } from '../components/ui';
@@ -63,8 +64,8 @@ export default function HomePage() {
     return (
         <main className="flex flex-col gap-4 px-5 pb-32 desk:gap-6 desk:px-8 desk:pb-12 pt-[max(env(safe-area-inset-top),16px)]">
             <div className="flex items-end justify-between pt-4">
-                <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="text-xs font-semibold text-ink-muted">{t('home.eyebrow')}</span>
+                <div className="flex min-w-0 flex-col gap-2">
+                    <AppLogo className="w-24" />
                     <h1 className="font-display text-[32px] font-semibold leading-[1.05] tracking-tight text-ink">
                         {title.charAt(0).toUpperCase() + title.slice(1)}
                     </h1>

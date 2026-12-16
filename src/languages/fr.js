@@ -96,7 +96,6 @@ export const fr = {
         },
         login: {
             ...en.auth.login,
-            title: 'Gestionnaire de reçus',
             subtitle: 'Connectez-vous à votre compte',
             signIn: 'Se connecter',
             signingIn: 'Connexion...',
@@ -1331,7 +1330,7 @@ export const fr = {
         },
         about: {
             title: "À propos",
-            name: "Where my money went ? Suivez vos dépenses, scannez vos reçus, voyez où va l’argent.",
+            name: "Quanto · Suivez vos dépenses, scannez vos reçus, voyez où va l’argent.",
             privacy: "Confidentialité",
             terms: "Conditions",
         },
@@ -1702,7 +1701,6 @@ export const fr = {
     // @i18n:end opp
     // @i18n:begin home
     home: {
-        eyebrow: "Où est passé mon argent",
         spentSoFar: "Dépensé jusqu’ici",
         spentInMonth: "Dépensé",
         dateLeft: "{{date}} · {{count}} jours restants",

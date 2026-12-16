@@ -1,4 +1,4 @@
-# Where My Money Went?
+# Quanto
 
 Use this progressive web app to scan receipts and track spending against a monthly or pay-cycle budget. The Home receipt shows spending, upcoming bills and the daily amount left to spend. The signed-out preview uses a fixed example.
 
@@ -56,6 +56,12 @@ npm run build
 ```
 
 The built files will be in the `dist` directory.
+
+### App icon and logo
+
+The Quanto wordmark uses outlined Bricolage Grotesque lettering. Use the complete logo for [light backgrounds](public/brand/quanto.svg) or [dark backgrounds](public/brand/quanto-dark.svg).
+
+The [app icon](public/brand/icon.svg) combines a receipt and a spending line. Run `node scripts/generate-icons.mjs` after editing it to regenerate the PWA icons, favicon, Apple touch icon, Safari mask and transparent logos for [light](public/brand/mark.svg) and [dark](public/brand/mark-dark.svg) backgrounds.
 
 ## Roadmap
 
