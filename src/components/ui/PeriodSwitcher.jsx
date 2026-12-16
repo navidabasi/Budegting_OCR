@@ -22,32 +22,36 @@ export function periodStatusText(t, progress) {
  * "‹ 12 Oct – 11 Nov ›" with "9 days left" under it. Tap the dates to pick another period: pay cycle (default), calendar
  * month or a custom range. `p` is usePeriod().
  */
-export default function PeriodSwitcher({ p, className = '', showStatus = true }) {
+export default function PeriodSwitcher({ p, className = '', showStatus = true, compact = false }) {
     const { t, isRtl } = useTranslation();
     const [open, setOpen] = useState(false);
     const Prev = isRtl ? ChevronRight : ChevronLeft;
     const Next = isRtl ? ChevronLeft : ChevronRight;
     const btn = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] hover:bg-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-ink';
     const kindLabel = p.kind === 'cycle' ? t('period.cycle') : p.kind === 'month' ? t('period.month') : t('period.custom');
+    const status = showStatus && (
+        <span className="px-1 text-xs font-normal text-ink-muted" data-testid="period-status">
+            {kindLabel} · {periodStatusText(t, p.progress)}
+        </span>
+    );
     return (
         <div className={`flex flex-col gap-1 ${className}`} data-testid="period-switcher" data-kind={p.kind}>
-            <div className="inline-flex max-w-full items-center gap-0.5 self-start rounded-xl bg-surface p-0.5 shadow-[0_1px_2px_rgba(16,33,27,.08)] dark:ring-1 dark:ring-line">
+            <div className={`inline-flex max-w-full items-center gap-0.5 rounded-xl bg-surface p-0.5 shadow-[0_1px_2px_rgba(16,33,27,.08)] dark:ring-1 dark:ring-line ${compact ? 'self-stretch' : 'self-start'}`}>
                 <button type="button" onClick={p.prev} aria-label={t('period.prev')} className={`${btn} text-ink`}>
                     <Prev size={18} aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="flex min-h-[44px] min-w-[120px] items-center justify-center gap-1.5 px-2 text-sm font-semibold text-ink" aria-live="polite" data-testid="period-label">
-                    <CalendarRange size={15} className="shrink-0 text-ink-muted" aria-hidden="true" />
-                    {p.label}
+                <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className={`flex min-h-11 min-w-[120px] flex-col items-center justify-center px-2 text-sm font-semibold text-ink ${compact ? 'grow py-1' : ''}`} aria-live="polite" data-testid="period-label">
+                    <span className="flex items-center gap-1.5">
+                        {!compact && <CalendarRange size={15} className="shrink-0 text-ink-muted" aria-hidden="true" />}
+                        {p.label}
+                    </span>
+                    {compact && status}
                 </button>
                 <button type="button" onClick={p.next} disabled={!p.canNext} aria-label={t('period.next')} className={`${btn} ${p.canNext ? 'text-ink' : 'text-ink-faint'}`}>
                     <Next size={18} aria-hidden="true" />
                 </button>
             </div>
-            {showStatus ? (
-                <p className="px-1 text-xs text-ink-muted" data-testid="period-status">
-                    {kindLabel} · {periodStatusText(t, p.progress)}
-                </p>
-            ) : null}
+            {!compact && status}
             <PeriodPickerSheet open={open} onClose={() => setOpen(false)} p={p} />
         </div>
     );

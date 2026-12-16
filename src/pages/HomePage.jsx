@@ -63,19 +63,17 @@ export default function HomePage() {
 
     return (
         <main className="flex flex-col gap-4 px-5 pb-32 desk:gap-6 desk:px-8 desk:pb-12 pt-[max(env(safe-area-inset-top),16px)]">
-            <div className="flex items-end justify-between pt-4">
-                <div className="flex min-w-0 flex-col gap-2">
-                    <AppLogo className="w-24" />
-                    <h1 className="font-display text-[32px] font-semibold leading-[1.05] tracking-tight text-ink">
-                        {title.charAt(0).toUpperCase() + title.slice(1)}
-                    </h1>
+            <header className="grid grid-cols-[1fr_auto] items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">
+                <h1>
+                    <AppLogo className="w-20" />
+                    <span className="sr-only">{title}</span>
+                </h1>
+                <PeriodSwitcher p={p} compact className="col-span-2 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1" />
+                <div className="col-start-2 row-start-1 flex justify-self-end sm:col-start-3">
+                    {!activeTrip ? <IconButton label={t('trips.start')} icon={Plane} className="hover:bg-tint" onClick={() => setTripOpen(true)} /> : null}
+                    <IconButton label={t('navigation.settings')} icon={Settings} className="hover:bg-tint" onClick={() => navigate('/settings')} />
                 </div>
-                <div className="flex gap-2">
-                    {!activeTrip ? <IconButton label={t('trips.start')} icon={Plane} variant="surface" onClick={() => setTripOpen(true)} /> : null}
-                    <IconButton label={t('navigation.settings')} icon={Settings} variant="surface" onClick={() => navigate('/settings')} />
-                </div>
-            </div>
-            <PeriodSwitcher p={p} />
+            </header>
 
             <SyncChip />
             <DraftBanner />
