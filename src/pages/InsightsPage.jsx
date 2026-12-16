@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown, History, RefreshCw } from 'lucide-react';
-import { PeriodSwitcher } from '../components/ui';
+import { IconButton, PeriodHeader } from '../components/ui';
 import VerdictStrip from '../components/insights/VerdictStrip';
 import WhereMoneyWent from '../components/insights/WhereMoneyWent';
 import WaysToSave from '../components/insights/WaysToSave';
@@ -99,26 +99,27 @@ export default function InsightsPage() {
         <main className="mx-auto w-full max-w-[1000px] px-5 pb-[160px] pt-[max(env(safe-area-inset-top),16px)] md:px-8 desk:max-w-[1480px] desk:pb-6">
             <div className="flex flex-col gap-5 desk:grid desk:grid-cols-[minmax(0,1fr)_minmax(360px,420px)] desk:items-start desk:gap-6">
                 <div className="flex min-w-0 flex-col gap-5">
-            <div className="flex items-end justify-between gap-3 pt-4">
-                <h1 className="font-display text-[28px] font-semibold leading-tight tracking-tight text-ink">{t('nav.insights')}</h1>
-                <div className="flex shrink-0 items-center gap-2">
-                    {keepHistory ? (
-                        <button type="button" onClick={() => setHistoryOpen(true)} aria-label={t('chat.historyButton')} title={t('chat.historyButton')} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-surface text-forest-ink" data-testid="chat-history-button">
-                            <History size={18} aria-hidden="true" />
-                        </button>
-                    ) : null}
-                    <button
-                        type="button"
-                        onClick={narrative.refresh}
-                        disabled={busy || !narrative.online || empty}
-                        className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-3.5 text-[13px] font-semibold text-forest-ink disabled:opacity-40"
-                    >
-                        <RefreshCw size={15} aria-hidden="true" className={busy ? 'animate-spin' : ''} />
-                        {t('insights.refresh')}
-                    </button>
-                </div>
-            </div>
-            <PeriodSwitcher p={p} />
+                    <PeriodHeader title={t('nav.insights')} p={p}>
+                        {keepHistory && (
+                            <IconButton
+                                label={t('chat.historyButton')}
+                                title={t('chat.historyButton')}
+                                icon={History}
+                                onClick={() => setHistoryOpen(true)}
+                                className="hover:bg-tint"
+                                data-testid="chat-history-button"
+                            />
+                        )}
+                        <IconButton
+                            label={t('insights.refresh')}
+                            title={t('insights.refresh')}
+                            onClick={narrative.refresh}
+                            disabled={busy || !narrative.online || empty}
+                            className="hover:bg-tint disabled:opacity-40"
+                        >
+                            <RefreshCw size={19} aria-hidden="true" className={busy ? 'animate-spin' : ''} />
+                        </IconButton>
+                    </PeriodHeader>
             {empty ? (
                 <p className="rounded-[14px] bg-tint px-3.5 py-3 text-sm text-ink-muted">{t('insights.noFindings')}</p>
             ) : (
@@ -128,7 +129,7 @@ export default function InsightsPage() {
                     <YourPatterns patterns={patterns.top} hiddenCount={patterns.dismissed.length} onDismiss={dismiss} onRestore={(keys) => restore(keys || patterns.dismissed.map((o) => o.key))} />
                     {narrative.data?.generalTips?.length && !narrative.stale ? <GeneralTips tips={narrative.data.generalTips} /> : null}
                     {/* side by side from tablet width: where the money went | wins, watch-outs and every finding */}
-                    <div className="grid gap-5 md:grid-cols-2 md:items-start">
+                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:items-start">
                         <WhereMoneyWent view={where} periodSpec={p.spec} />
                         <div className="flex min-w-0 flex-col gap-4">
                             <WinsWatchouts wins={lists.wins} watchouts={lists.watchouts} />

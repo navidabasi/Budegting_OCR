@@ -104,7 +104,9 @@ See `docs/IMPROVEMENT_PLAN.md` for the approved improvement plan.
 - View all receipts in **Activity**
 - Tap a receipt to view details
 - Edit or delete receipts from the detail page
-- Search receipts by merchant, category, or notes
+- Select the search icon in **Activity** to search receipts. Enter keeps the results and restores the toolbar. Escape clears the search.
+- Use the sparkle icon in **Activity** to categorise expenses with AI when uncategorised items are available.
+- In **Plan** and **Insights**, tap the date range or calendar in the header to change periods.
 
 ### Analytics
 

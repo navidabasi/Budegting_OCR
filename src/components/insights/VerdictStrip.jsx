@@ -38,7 +38,7 @@ export default function VerdictStrip({ figures, narrative, onRetry, onUpdate, ca
     const savedPct = figures.income > 0 ? Math.round((figures.saved / figures.income) * 100) : null;
     const label = 'flex min-h-6 items-end text-xs font-medium leading-tight opacity-75';
     const sub = 'text-[11px] leading-tight opacity-80';
-    const big = 'text-[19px] font-semibold leading-none md:text-[22px]';
+    const big = 'text-[19px] max-[359px]:text-base font-semibold leading-none md:text-[22px]';
     const problem = status === 'offline' ? t('insights.ai.offline') : status === 'notConfigured' || status === 'rateLimit' || status === 'error' ? (status === 'rateLimit' ? t('insights.rateLimit') : t('insights.ai.unavailable')) : null;
 
     return (

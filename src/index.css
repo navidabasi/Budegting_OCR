@@ -399,3 +399,19 @@
         -webkit-tap-highlight-color: transparent;
     }
 }
+
+/* Plan and Insights share the space left by the translated title and actions.
+   On narrow headers the picker still provides both period arrows. */
+.period-toolbar {
+    container: period / inline-size;
+}
+@container period (width < 232px) {
+    .period-step { display: none; }
+}
+@container period (width < 144px) or (176px <= width < 232px) {
+    .period-calendar { display: block; }
+}
+@container period (width < 144px) {
+    .period-dates { @apply sr-only; }
+    .period-controls { align-self: flex-end; }
+}

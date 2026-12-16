@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { PeriodSwitcher, Segmented } from '../components/ui';
+import { PeriodHeader, Segmented } from '../components/ui';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import BudgetsTab from '../components/plan/BudgetsTab';
 import SavingsTab from '../components/plan/SavingsTab';
@@ -56,10 +56,7 @@ export default function PlanPage() {
 
     return (
         <main className="flex flex-col gap-3 px-5 pb-32 pt-[max(env(safe-area-inset-top),16px)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
-                <h1 className="font-display text-[28px] font-semibold tracking-tight text-ink">{t('plan.title')}</h1>
-                <PeriodSwitcher p={p} />
-            </div>
+            <PeriodHeader title={t('plan.title')} p={p} />
             {TABS.length > 1 ? (
                 <Segmented fill ariaLabel={t('plan.tabs')} value={tab} onChange={setTab} options={TABS.map((v) => ({ value: v, label: v === 'trips' ? t('groups.tab') : t(`plan.tab.${v}`) }))} />
             ) : null}
