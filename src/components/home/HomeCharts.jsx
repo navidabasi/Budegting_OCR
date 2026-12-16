@@ -46,7 +46,7 @@ export default function HomeCharts({ transactions, trips, month, today, customCo
         <div className="flex flex-col gap-3">
             {cats.length > 0 ? (
                 <Card className="!rounded-[20px] flex flex-col gap-3" data-testid="category-donut">
-                    <h2 className="font-display text-[17px] font-bold text-ink">{t('home.whereItWent')}</h2>
+                    <h2 className="font-display text-[17px] font-semibold text-ink">{t('home.whereItWent')}</h2>
                     <div className="mx-auto h-44 w-44" role="img" aria-label={t('home.whereItWent')}>
                         <Doughnut
                             data={{ labels: cats.map(([c]) => localizeCategory(c)), datasets: [{ data: cats.map(([, v]) => v), backgroundColor: cats.map(([c]) => categoryColor(c, dark, customColors?.[c])), borderWidth: 0 }] }}
@@ -67,7 +67,7 @@ export default function HomeCharts({ transactions, trips, month, today, customCo
             ) : null}
             {thisSeries.length > 0 ? (
                 <Card className="!rounded-[20px] flex flex-col gap-2" data-testid="month-line">
-                    <h2 className="font-display text-[17px] font-bold text-ink">{t('period.vsPrevious')}</h2>
+                    <h2 className="font-display text-[17px] font-semibold text-ink">{t('period.vsPrevious')}</h2>
                     <div className="h-48" role="img" aria-label={t('period.vsPrevious')}>
                         <Line
                             data={{

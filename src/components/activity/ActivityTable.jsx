@@ -10,7 +10,7 @@ import { ariaSort, isNavKey, moveSelection, SORTABLE, toggleSort } from '../../u
 
 const ROW_H = 48;
 const SECTION_H = 52;
-const COLS = 'grid-cols-[84px_minmax(0,1.8fr)_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,0.9fr)_104px]';
+const COLS = 'grid-cols-[84px_minmax(0,1.5fr)_minmax(120px,1fr)_minmax(92px,.85fr)_minmax(104px,.9fr)_88px]';
 
 /**
  * PC Activity: one row per transaction as a sortable table. Date, Merchant, Category and Amount headers sort; Merchant, Category,
@@ -90,16 +90,16 @@ export default function ActivityTable({ rows, items = null, selectedId, onSelect
         const sortable = !!SORTABLE[column];
         const state = ariaSort(sort, column);
         const Icon = sort.dir === 'asc' ? ArrowUp : ArrowDown;
-        const text = 'text-xs font-semibold uppercase tracking-wide';
+        const text = 'text-[13px] font-medium';
         return (
             <div role="columnheader" aria-sort={sortable ? state : undefined} className={`flex min-h-[44px] min-w-0 items-center gap-0.5 ${align}`}>
                 {sortable ? (
-                    <button type="button" onClick={() => onSort(toggleSort(sort, column))} className={`flex min-h-[44px] min-w-0 items-center gap-1 rounded-lg px-1 ${text} text-ink-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-ink`} data-testid={`sort-${column}`}>
+                    <button type="button" onClick={() => onSort(toggleSort(sort, column))} className={`flex min-h-11 min-w-11 items-center gap-1 rounded-lg ${text} text-ink-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-ink`} data-testid={`sort-${column}`}>
                         <span className="truncate">{label}</span>
-                        {state !== 'none' ? <Icon size={13} aria-hidden="true" /> : null}
+                        {state !== 'none' ? <Icon size={16} aria-hidden="true" /> : null}
                     </button>
                 ) : (
-                    <span className={`truncate px-1 ${text} text-ink-muted`} title={label}>{label}</span>
+                    <span className={`truncate ${text} text-ink-muted`} title={label}>{label}</span>
                 )}
                 {filter && onHeaderFilter ? (
                     <button
@@ -108,10 +108,10 @@ export default function ActivityTable({ rows, items = null, selectedId, onSelect
                         aria-label={t('activity.filterColumn', { column: label })}
                         aria-pressed={activeColumns.has(column)}
                         title={t('activity.filterColumn', { column: label })}
-                        className={`flex h-11 w-6 shrink-0 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-ink ${activeColumns.has(column) ? 'text-forest-ink' : 'text-ink-faint hover:text-ink'}`}
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-ink ${activeColumns.has(column) ? 'text-forest-ink' : 'text-ink-faint hover:text-ink'}`}
                         data-testid={`filter-${column}`}
                     >
-                        <Filter size={13} fill={activeColumns.has(column) ? 'currentColor' : 'none'} aria-hidden="true" />
+                        <Filter size={16} fill={activeColumns.has(column) ? 'currentColor' : 'none'} aria-hidden="true" />
                     </button>
                 ) : null}
             </div>
@@ -119,8 +119,8 @@ export default function ActivityTable({ rows, items = null, selectedId, onSelect
     };
 
     return (
-        <div role="table" aria-label={t('nav.activity')} aria-rowcount={txRows.length + 1} className="flex min-h-0 flex-1 flex-col" data-testid="activity-table">
-            <div role="row" className={`grid ${COLS} items-center gap-2 border-b border-line bg-ground px-4`}>
+        <div role="table" aria-label={t('nav.activity')} aria-rowcount={txRows.length + 1} className="flex min-h-0 flex-1 flex-col overflow-x-auto" data-testid="activity-table">
+            <div role="row" className={`grid min-w-[684px] ${COLS} items-center gap-2 border-b border-line bg-ground px-4`}>
                 {head('date', t('receipts.form.date'))}
                 {head('merchant', t('pane.colMerchant'), { filter: true })}
                 {head('category', t('pane.colCategory'), { filter: true })}
@@ -128,7 +128,7 @@ export default function ActivityTable({ rows, items = null, selectedId, onSelect
                 {head('account', t('pane.colAccount'), { filter: true })}
                 {head('amount', t('pane.colAmount'), { align: 'justify-end' })}
             </div>
-            <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-2" tabIndex={-1}>
+            <div ref={scrollRef} className="min-h-0 min-w-[684px] flex-1 overflow-y-auto px-2" tabIndex={-1}>
                 <div role="rowgroup" style={{ height: virtual ? shown.reduce((a, v) => a + v.size, 0) : virtualizer.getTotalSize() }} className="relative">
                     {shown.map((v) => {
                         const entry = entries[v.index];
@@ -142,7 +142,7 @@ export default function ActivityTable({ rows, items = null, selectedId, onSelect
                                         <button type="button" onClick={() => onToggleSection?.(s.key)} aria-expanded={!s.collapsed} className="flex min-h-[44px] w-full items-center gap-2 text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-ink">
                                             <ChevronDown size={15} className={`text-ink-muted transition-transform duration-inline ease-out ${s.collapsed ? '-rotate-90 rtl:rotate-90' : ''}`} aria-hidden="true" />
                                             {color ? <span className="h-3 w-3 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" /> : null}
-                                            <span className="truncate text-[13px] font-semibold uppercase tracking-wider text-ink">{s.label}</span>
+                                            <span className="truncate text-[13px] font-semibold text-ink">{s.label}</span>
                                             <span className="text-xs text-ink-muted">{s.count}</span>
                                             <span className="lead text-ink-muted" aria-hidden="true" />
                                             {s.income > 0 ? <Amount value={s.income} currency={currency} sign tone="income" className="text-[13px]" /> : null}

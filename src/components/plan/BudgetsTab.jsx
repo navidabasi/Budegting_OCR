@@ -67,7 +67,7 @@ export default function BudgetsTab({ month, data, sheetPreset, onSheetClosed }) 
             <ConversionNote transactions={transactions} period={month} hint />
             <Card className="!rounded-[20px] !p-4" data-testid="whole-month">
                 <div className="flex items-baseline justify-between">
-                    <span className="text-[13px] font-semibold uppercase tracking-[.06em] text-ink-muted">{t('budgets.wholeMonth')}</span>
+                    <span className="text-[13px] font-semibold text-ink-muted">{t('budgets.wholeMonth')}</span>
                     <span className="flex items-center gap-1 text-xs text-ink-muted">
                         {current ? t('budgets.dayOf', { day: progress.day, days: progress.days }) : null}
                         {whole ? (
@@ -86,11 +86,11 @@ export default function BudgetsTab({ month, data, sheetPreset, onSheetClosed }) 
                         <div className="mt-2">
                             <ProgressBar value={whole.spent} max={whole.amount} pace={pace} status={BAR[whole.status]} label={t('budgets.wholeMonth')} />
                         </div>
-                        <div className="mt-2 flex items-baseline text-[13px]">
+                        <div className="mt-2 flex flex-col gap-1 text-[13px] sm:flex-row sm:items-baseline sm:gap-2">
                             <span className={`min-w-0 font-semibold ${TONE[whole.status]}`}>
                                 {current ? (whole.projected > whole.amount ? t('budgets.projectedOver', { projected: short(whole.projected, currency), over: short(whole.projected - whole.amount, currency) }) : t('budgets.projectedOk', { projected: short(whole.projected, currency) })) : null}
                             </span>
-                            <span className="lead !min-w-[12px]" aria-hidden="true" />
+                            <span className="lead !min-w-[12px] max-sm:hidden" aria-hidden="true" />
                             <span className="mono-num shrink-0 whitespace-nowrap text-ink">{whole.remaining >= 0 ? t('budgets.left', { amount: num(whole.remaining) }) : t('budgets.over', { amount: num(-whole.remaining) })}</span>
                         </div>
                     </>
@@ -119,7 +119,7 @@ export default function BudgetsTab({ month, data, sheetPreset, onSheetClosed }) 
                                         </span>
                                     </span>
                                     <ProgressBar value={r.spent} max={r.amount} pace={pace} status={BAR[r.status]} label={localizeCategory(r.category)} className="!h-2" />
-                                    <span className={`text-xs ${r.status === 'ok' ? '' : 'font-semibold'} ${TONE[r.status]}`}>{statusText(r)}</span>
+                                    <span className={`text-pretty text-xs ${r.status === 'ok' ? '' : 'font-semibold'} ${TONE[r.status]}`}>{statusText(r)}</span>
                                 </Link>
                                 <button type="button" aria-label={t('budgets.edit', { name: localizeCategory(r.category) })} onClick={() => setSheet({ category: r.category })} className="flex w-11 shrink-0 items-center justify-center text-ink-muted">
                                     <Pencil size={16} aria-hidden="true" />

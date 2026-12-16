@@ -27,11 +27,11 @@ export default function PeriodSwitcher({ p, className = '', showStatus = true })
     const [open, setOpen] = useState(false);
     const Prev = isRtl ? ChevronRight : ChevronLeft;
     const Next = isRtl ? ChevronLeft : ChevronRight;
-    const btn = 'flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-ink';
+    const btn = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] hover:bg-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-ink';
     const kindLabel = p.kind === 'cycle' ? t('period.cycle') : p.kind === 'month' ? t('period.month') : t('period.custom');
     return (
         <div className={`flex flex-col gap-1 ${className}`} data-testid="period-switcher" data-kind={p.kind}>
-            <div className="inline-flex items-center gap-0.5 self-start rounded-full bg-surface p-0.5 shadow-[0_1px_2px_rgba(16,33,27,.08)] dark:ring-1 dark:ring-line">
+            <div className="inline-flex max-w-full items-center gap-0.5 self-start rounded-xl bg-surface p-0.5 shadow-[0_1px_2px_rgba(16,33,27,.08)] dark:ring-1 dark:ring-line">
                 <button type="button" onClick={p.prev} aria-label={t('period.prev')} className={`${btn} text-ink`}>
                     <Prev size={18} aria-hidden="true" />
                 </button>
@@ -74,7 +74,7 @@ export function PeriodPickerSheet({ open, onClose, p, onAll, allSelected = false
     return (
         <Sheet open={open} onClose={onClose} label={t('period.pick')}>
             <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-5 pb-2" data-testid="period-picker">
-                <h2 className="font-display text-lg font-bold text-ink">{t('period.pick')}</h2>
+                <h2 className="font-display text-lg font-semibold text-ink">{t('period.pick')}</h2>
                 {onAll ? (
                     <Chip selected={allSelected} onClick={() => { onAll(); onClose(); }} className="!h-11 justify-start">
                         {t('activity.allTime')}
@@ -116,11 +116,11 @@ export function PeriodPickerSheet({ open, onClose, p, onAll, allSelected = false
                 {kind === 'month' ? <div className="flex flex-col gap-2">{months.map((m) => row(p.kind === 'month' && p.key === m, monthLabel(m, languageCode, { long: true }), () => pick(m), m))}</div> : null}
                 {kind === 'range' ? (
                     <div className="flex flex-col gap-3">
-                        <label className="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="flex flex-col gap-1 text-xs font-semibold text-ink-muted">
                             {t('period.from')}
                             <DateField value={from} onChange={setFrom} allowEmpty={false} />
                         </label>
-                        <label className="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="flex flex-col gap-1 text-xs font-semibold text-ink-muted">
                             {t('period.to')}
                             <DateField value={to} onChange={setTo} min={from} allowEmpty={false} />
                         </label>

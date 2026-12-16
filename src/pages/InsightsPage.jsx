@@ -90,7 +90,6 @@ export default function InsightsPage() {
         return { wins: raw.wins.map(link), watchouts: raw.watchouts.map(link) };
     }, [findings, narrative.data, narrative.refs, narrative.stale, opp.top, t, short, localizeCategory]);
     if (loading) return <LoadingSpinner className="pb-20" />;
-    const title = p.label;
     const busy = narrative.status === 'loading';
     const empty = transactions.length === 0;
 
@@ -101,10 +100,7 @@ export default function InsightsPage() {
             <div className="flex flex-col gap-5 desk:grid desk:grid-cols-[minmax(0,1fr)_minmax(360px,420px)] desk:items-start desk:gap-6">
                 <div className="flex min-w-0 flex-col gap-5">
             <div className="flex items-end justify-between gap-3 pt-4">
-                <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="text-xs font-semibold uppercase tracking-[.08em] text-ink-muted">{t('nav.insights')}</span>
-                    <h1 className="font-display text-[28px] font-bold leading-tight tracking-tight text-ink">{title}</h1>
-                </div>
+                <h1 className="font-display text-[28px] font-semibold leading-tight tracking-tight text-ink">{t('nav.insights')}</h1>
                 <div className="flex shrink-0 items-center gap-2">
                     {keepHistory ? (
                         <button type="button" onClick={() => setHistoryOpen(true)} aria-label={t('chat.historyButton')} title={t('chat.historyButton')} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-surface text-forest-ink" data-testid="chat-history-button">

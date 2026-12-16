@@ -114,7 +114,7 @@ describe('Verdict strip and category bars', () => {
     it('shows the three figures and, without AI, the app writes the sentence', () => {
         show(<VerdictStrip figures={figures} narrative={{ status: 'notConfigured', data: null, stale: false }} />);
         expect(screen.getByTestId('verdict-headline').textContent).toMatch(/spent so far: .* (more|less) than at this point last period\.$/);
-        expect(screen.getByTestId('verdict-change').textContent).toContain('vs same point last period');
+        expect(screen.queryByTestId('verdict-change')).toBeNull();
         expect(screen.getByText('15 days left')).toBeTruthy();
         expect(screen.getByTestId('narrative-notConfigured').textContent).toContain('computed by the app');
     });
@@ -122,6 +122,7 @@ describe('Verdict strip and category bars', () => {
         const onUpdate = vi.fn();
         show(<VerdictStrip figures={figures} narrative={{ status: 'ready', data: { verdict: 'Dining is the story of this period.', summary: 'S.', generatedAt: '2026-11-12T08:00:00Z', model: 'm' }, stale: true }} onUpdate={onUpdate} />);
         expect(screen.getByTestId('verdict-headline').textContent).toBe('Dining is the story of this period.');
+        expect(screen.getByTestId('verdict-change').textContent).toContain('vs same point last period');
         fireEvent.click(within(screen.getByTestId('narrative-stale')).getByRole('button'));
         expect(onUpdate).toHaveBeenCalled();
     });

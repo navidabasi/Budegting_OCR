@@ -61,11 +61,11 @@ export default function HomePage() {
     const empty = transactions.length === 0;
 
     return (
-        <main className="flex flex-col gap-3.5 px-5 pb-32 pt-[max(env(safe-area-inset-top),16px)]">
+        <main className="flex flex-col gap-4 px-5 pb-32 desk:gap-6 desk:px-8 desk:pb-12 pt-[max(env(safe-area-inset-top),16px)]">
             <div className="flex items-end justify-between pt-4">
                 <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="text-xs font-semibold uppercase tracking-[.08em] text-ink-muted">{t('home.eyebrow')}</span>
-                    <h1 className="font-display text-[32px] font-bold leading-[1.05] tracking-tight text-ink">
+                    <span className="text-xs font-semibold text-ink-muted">{t('home.eyebrow')}</span>
+                    <h1 className="font-display text-[32px] font-semibold leading-[1.05] tracking-tight text-ink">
                         {title.charAt(0).toUpperCase() + title.slice(1)}
                     </h1>
                 </div>
@@ -85,15 +85,21 @@ export default function HomePage() {
                 <EmptyHome />
             ) : (
                 <>
-                    <MonthReceipt month={month} totals={totals} wholeBudget={rows.find((r) => r.category === WHOLE_MONTH) || null} today={today} />
-                    <ConversionNote transactions={transactions} period={month} hint className="px-1" />
-                    {/* the ways to save are the more useful entry to Insights; the top finding shows when there are none */}
-                    {ways.length > 0 ? <SaveTeaser opportunities={ways} periodSpec={periodSpecOf(month)} /> : <InsightCard finding={finding} />}
-                    <BudgetStrip rows={rows} month={periodSpecOf(month)} />
-                    <BreakdownLink month={periodSpecOf(month)} />
-                    <SharedLink />
-                    <UpcomingBills unpaid={unpaid} today={today} />
-                    <GroupsOverview groups={groups} transactions={transactions} period={month} currency={currency} limit={3} hideEmpty testId="home-groups" />
+                    <div className="grid gap-4 desk:grid-cols-[1.15fr_1fr] desk:items-start desk:gap-6">
+                        <div className="flex min-w-0 flex-col gap-4">
+                            <MonthReceipt month={month} totals={totals} wholeBudget={rows.find((r) => r.category === WHOLE_MONTH) || null} today={today} />
+                            <ConversionNote transactions={transactions} period={month} hint className="px-1" />
+                            {/* the ways to save are the more useful entry to Insights; the top finding shows when there are none */}
+                            {ways.length > 0 ? <SaveTeaser opportunities={ways} periodSpec={periodSpecOf(month)} /> : <InsightCard finding={finding} />}
+                        </div>
+                        <div className="flex min-w-0 flex-col gap-4">
+                            <BudgetStrip rows={rows} month={periodSpecOf(month)} />
+                            <BreakdownLink month={periodSpecOf(month)} />
+                            <SharedLink />
+                            <UpcomingBills unpaid={unpaid} today={today} />
+                            <GroupsOverview groups={groups} transactions={transactions} period={month} currency={currency} limit={3} hideEmpty testId="home-groups" />
+                        </div>
+                    </div>
                     <Suspense fallback={<div className="h-48 rounded-[20px] bg-line" aria-hidden="true" />}>
                         <HomeCharts transactions={transactions} trips={trips} month={month} today={today} />
                     </Suspense>

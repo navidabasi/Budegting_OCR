@@ -10,7 +10,9 @@ const NO_RAIL = ['/scan', '/welcome'];
 export default function ShellFrame({ authed, children }) {
     const { pathname } = useLocation();
     if (!authed) return children;
+    const home = pathname === '/' || pathname === '/dashboard';
     const wide = WIDE.some((p) => pathname.startsWith(p)) || NO_RAIL.some((p) => pathname.startsWith(p));
     const rail = !NO_RAIL.some((p) => pathname.startsWith(p));
-    return <div className={`${rail ? 'desk:ps-24' : ''} ${wide ? '' : 'md:mx-auto md:w-full md:max-w-[760px]'}`} data-testid="shell-frame">{children}</div>;
+    const column = wide ? '' : 'md:mx-auto md:w-full md:max-w-[760px]';
+    return <div className={`${rail ? 'desk:ps-24' : ''} ${column} ${home ? 'desk:max-w-[1360px]' : ''}`} data-testid="shell-frame">{children}</div>;
 }

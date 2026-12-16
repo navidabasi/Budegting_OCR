@@ -89,7 +89,7 @@ export default function RegisterPage() {
                             placeholder={t('auth.register.apiKeyPlaceholder')}
                             {...register('ocrApiKey')}
                         />
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        <p className="text-xs text-ink-muted mt-1">
                             {t('auth.register.apiKeyHint')}
                         </p>
                     </div>
@@ -124,9 +124,9 @@ export default function RegisterPage() {
                 </div>
 
                 <div className="mt-6 text-center">
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <p className="text-sm text-ink-muted">
                         {t('auth.register.haveAccount')}{' '}
-                        <Link to="/login" className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium">
+                        <Link to="/login" className="inline-flex min-h-11 min-w-11 items-center justify-center font-semibold text-forest-ink hover:underline">
                             {t('auth.register.signIn')}
                         </Link>
                     </p>

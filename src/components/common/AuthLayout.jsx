@@ -4,14 +4,14 @@
  */
 export default function AuthLayout({ title, subtitle, children }) {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
+        <div className="min-h-screen flex items-center justify-center bg-ground px-5 py-8 text-ink">
             <div className="max-w-md w-full">
-                <div className="text-center mb-8">
-                    <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+                <div className="mb-6">
+                    <h1 className="font-display text-[28px] font-semibold leading-tight tracking-tight mb-2">
                         {title}
                     </h1>
                     {subtitle && (
-                        <p className="text-gray-600 dark:text-gray-400">
+                        <p className="text-ink-muted">
                             {subtitle}
                         </p>
                     )}

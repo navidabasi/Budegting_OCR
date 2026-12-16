@@ -1,4 +1,4 @@
-import { Home, ListFilter, PieChart, Plus, Settings, Sparkles } from 'lucide-react';
+import { Home, ListFilter, PieChart, Plus, Settings, LineChart } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useAppStore } from '../../store/appStore';
 import { useTranslation } from '../../languages/useTranslation';
@@ -27,14 +27,14 @@ export default function NavRail() {
                 type="button"
                 onClick={() => setAddReceiptModalOpen(true)}
                 aria-label={t('navigation.addReceipt')}
-                className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-forest text-white shadow-[0_6px_16px_rgba(0,87,63,.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-ink"
+                className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-forest text-white shadow-sm dark:shadow-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-ink"
             >
                 <Plus size={26} strokeWidth={2.4} aria-hidden="true" />
             </button>
             {link('/', Home, t('navigation.home'), isHome)}
             {link('/activity', ListFilter, t('nav.activity'), pathname.startsWith('/activity'))}
             {link('/plan', PieChart, t('nav.budgets'), pathname.startsWith('/plan'))}
-            {link('/insights', Sparkles, t('nav.insights'), pathname.startsWith('/insights'))}
+            {link('/insights', LineChart, t('nav.insights'), pathname.startsWith('/insights'))}
             <span className="flex-1" aria-hidden="true" />
             {link('/settings', Settings, t('navigation.settings'), pathname.startsWith('/settings'))}
         </nav>

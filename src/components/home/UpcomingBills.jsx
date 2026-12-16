@@ -29,7 +29,7 @@ export default function UpcomingBills({ unpaid, today }) {
     return (
         <section className="flex flex-col gap-2.5" aria-label={t('home.upcoming')}>
             <div className="flex items-baseline justify-between px-0.5">
-                <h2 className="font-display text-[17px] font-bold text-ink">{t('home.upcoming')}</h2>
+                <h2 className="font-display text-[17px] font-semibold text-ink">{t('home.upcoming')}</h2>
                 <Link to="/activity?tracking=open&m=all" className="flex h-11 items-center text-[13px] font-semibold text-forest-ink">
                     {t('home.unpaid', { count: unpaid.length })}
                 </Link>

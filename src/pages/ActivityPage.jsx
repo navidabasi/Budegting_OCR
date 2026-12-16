@@ -43,7 +43,7 @@ const UNDO_MS = 6000;
 function dayLabel(key, now, languageCode, t, withMonth) {
     const d = new Date(`${key}T00:00:00`);
     if (Number.isNaN(d.getTime())) return key;
-    const part = (opts) => new Intl.DateTimeFormat(languageCode, opts).format(d);
+    const part = (opts) => new Intl.DateTimeFormat(`${languageCode}-u-ca-gregory-nu-latn`, opts).format(d);
     const short = `${part({ weekday: 'short' })} ${part({ day: 'numeric' })}${withMonth ? ` ${part({ month: 'short' })}` : ''}`; // "Mon 10" (design)
     const diff = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - d) / 86400000);
     if (diff === 0) return `${t('quickAdd.today')} · ${short}`;
@@ -288,11 +288,11 @@ export default function ActivityPage() {
             className={split ? `relative flex min-w-0 flex-col pt-3 ${desk ? 'flex-1' : 'w-[min(420px,46vw)] shrink-0 overflow-y-auto border-e border-line pb-28'}` : 'pb-32 pt-[max(env(safe-area-inset-top),16px)]'}
         >
             <div className="flex items-center justify-between gap-2 px-5 pb-1 pt-4">
-                <h1 className="min-w-0 truncate font-display text-[28px] font-bold tracking-tight text-ink">{t('nav.activity')}</h1>
+                <h1 className="min-w-0 truncate font-display text-[28px] font-semibold tracking-tight text-ink">{t('nav.activity')}</h1>
                 <div className="flex shrink-0 gap-2">
                     <IconButton label={t('activity.search')} icon={Search} variant="surface" aria-pressed={searchOpen} onClick={() => setSearchOpen((o) => !o)} />
                     <IconButton label={t('activity.view')} icon={ArrowUpDown} variant="surface" onClick={() => setSortOpen(true)} data-testid="view-button" />
-                    <Link to="/groups" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm font-semibold text-ink shadow-[0_1px_2px_rgba(16,33,27,.08)] dark:ring-1 dark:ring-line" data-testid="groups-link">
+                    <Link to="/groups" className="inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-surface px-3 text-sm font-semibold text-ink shadow-[0_1px_2px_rgba(16,33,27,.08)] dark:ring-1 dark:ring-line" data-testid="groups-link">
                         <Tags size={17} aria-hidden="true" />
                         {t('receipts.page.groups')}
                     </Link>
@@ -473,7 +473,7 @@ export default function ActivityPage() {
             />
             <Sheet open={!!categoryFor} onClose={() => setCategoryFor(null)} label={t('activity.changeCategory')}>
                 <div className="px-5 pb-3">
-                    <h2 className="pb-1 font-display text-lg font-bold text-ink">{t('activity.changeCategory')}</h2>
+                    <h2 className="pb-1 font-display text-lg font-semibold text-ink">{t('activity.changeCategory')}</h2>
                     {categoryFor ? <p className="pb-3 text-sm text-ink-muted">{categoryFor.merchant}</p> : null}
                     <div className="flex max-h-[50dvh] flex-wrap gap-2 overflow-y-auto pb-2">
                         {categoryNames.map((n) => (

@@ -12,10 +12,10 @@ export default function BudgetStrip({ rows, month }) {
     const { num } = useMoney();
     const top = rows.filter((r) => r.category !== WHOLE_MONTH).sort((a, b) => (b.spentPct || 0) - (a.spentPct || 0)).slice(0, 3);
     return (
-        <section className="flex flex-col gap-2.5" aria-label={t('nav.budgets')}>
+        <section className="flex flex-col gap-2" aria-label={t('nav.budgets')}>
             <div className="flex items-baseline justify-between px-0.5">
-                <h2 className="font-display text-[17px] font-bold text-ink">{t('nav.budgets')}</h2>
-                <Link to={`/plan?m=${month}`} className="flex h-11 items-center text-[13px] font-semibold text-forest-ink">
+                <h2 className="font-display text-[17px] font-semibold text-ink">{t('nav.budgets')}</h2>
+                <Link to={`/plan?m=${month}`} className="flex h-11 min-w-11 items-center justify-end text-[13px] font-semibold text-forest-ink">
                     {t('home.seeAll')}
                 </Link>
             </div>

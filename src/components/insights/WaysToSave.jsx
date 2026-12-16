@@ -65,7 +65,7 @@ export default function WaysToSave({ opportunities, explanations, transactions, 
     return (
         <section className="flex flex-col gap-2.5" aria-labelledby="save-title" data-testid="ways-to-save">
             <div className="flex items-baseline justify-between gap-3">
-                <h2 id="save-title" className="font-display text-[22px] font-bold leading-tight tracking-tight text-ink">{t('insights.save.title')}</h2>
+                <h2 id="save-title" className="font-display text-[22px] font-semibold leading-tight tracking-tight text-ink">{t('insights.save.title')}</h2>
                 {total > 0 ? <span className="shrink-0 text-[13px] font-semibold text-forest-ink" data-testid="save-total">{t('insights.save.total', { amount: short(total) })}</span> : null}
             </div>
             {opportunities.length === 0 ? (

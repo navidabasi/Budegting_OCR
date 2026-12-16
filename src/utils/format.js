@@ -45,7 +45,7 @@ export function currencySymbol(currency = 'EUR', locale = 'de-DE') {
 /** "23,47 €" - amount + narrow symbol, the shape used in button labels and toasts. */
 export function formatMoney(value, currency = 'EUR', locale = 'de-DE') {
     const text = formatAmount(value, { locale });
-    return text ? `${text} ${currencySymbol(currency, locale)}` : '';
+    return text ? `${text}\u00a0${currencySymbol(currency, locale)}` : '';
 }
 
 export function decimalSeparator(locale = 'de-DE') {
@@ -58,5 +58,5 @@ export function formatMoneyShort(value, currency = 'EUR', locale = 'de-DE') {
     const n = Number(value);
     if (!Number.isFinite(n)) return '';
     const digits = Math.abs(n - Math.round(n)) < 0.005 ? 0 : 2;
-    return `${formatAmount(n, { locale, digits })} ${currencySymbol(currency, locale)}`;
+    return `${formatAmount(n, { locale, digits })}\u00a0${currencySymbol(currency, locale)}`;
 }

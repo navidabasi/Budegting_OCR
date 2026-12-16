@@ -26,7 +26,7 @@ export default function SectionHeader({ section, color, onToggle, currency }) {
                 ) : section.by === 'group' ? (
                     <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: color || 'rgb(var(--c-line-strong))' }} aria-hidden="true" />
                 ) : null}
-                <span className="truncate text-[13px] font-semibold uppercase tracking-wider text-ink">{section.label}</span>
+                <span className="truncate text-[13px] font-semibold text-ink">{section.label}</span>
                 <span className="shrink-0 text-xs text-ink-muted">{section.count}</span>
                 <span className="lead text-ink-muted" aria-hidden="true" />
                 <span className="flex shrink-0 items-baseline gap-2 text-[13px]">

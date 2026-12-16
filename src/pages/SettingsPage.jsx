@@ -32,7 +32,7 @@ import MotionSettings from '../components/settings/MotionSettings';
 import AiAccessSettings from '../components/settings/AiAccessSettings';
 import AppVersion from '../components/settings/AppVersion';
 import AiBoundarySettings from '../components/settings/AiBoundarySettings';
-import { LogOut, Upload, Database, Key, Download, Info, Landmark, DollarSign, Cloud, Tag, Plus, Trash2, Edit2, Moon, Sun, Globe, Bell, ChevronDown, RefreshCw } from 'lucide-react';
+import { UserRound, LogOut, Upload, Database, Key, Download, Info, Landmark, DollarSign, Cloud, Tag, Plus, Trash2, Edit2, Moon, Sun, Globe, Bell, ChevronDown, RefreshCw } from 'lucide-react';
 import { detectDeviceLanguage, LANGUAGE_OPTIONS, normalizeLanguageCode } from '../languages';
 import { useTranslation } from '../languages/useTranslation';
 import {
@@ -472,16 +472,16 @@ export default function SettingsPage() {
     };
 
     return (
-        <div className="space-y-6">
-                        <SettingsCard
-                icon={LogOut}
+        <div className="space-y-4 pb-24 desk:pb-6">
+            <SettingsCard
+                icon={UserRound}
                 title={t('prefs.profile.title')}
-                iconColor="text-red-600 dark:text-red-400"
             >
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                <p className="break-words text-sm text-ink-muted mb-3">
                     {t('settings.account.signedInAs', { email: currentUser?.email || '' })}
                 </p>
-                <Button variant="danger" onClick={() => setShowLogoutConfirm(true)} className="w-full">
+                <Button variant="secondary" onClick={() => setShowLogoutConfirm(true)} className="inline-flex items-center gap-2">
+                    <LogOut size={16} aria-hidden="true" />
                     {t('settings.account.logout')}
                 </Button>
             </SettingsCard>
@@ -800,7 +800,7 @@ export default function SettingsPage() {
                 icon={Cloud}
                 title={t('prefs.data.title')}
             >
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                <p className="break-words text-sm text-ink-muted mb-3">
                     {t('settings.cloud.description')}
                 </p>
                 <div className="space-y-3">
@@ -869,7 +869,7 @@ export default function SettingsPage() {
                 icon={Tag}
                 title={t('settings.categories.title')}
             >
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                <p className="break-words text-sm text-ink-muted mb-3">
                     {t('settings.categories.description')}
                 </p>
 

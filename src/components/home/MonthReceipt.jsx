@@ -15,18 +15,18 @@ export default function MonthReceipt({ month, totals, wholeBudget, today }) {
     const pct = budget ? Math.round((totals.spent / budget) * 100) : null;
     const ahead = wholeBudget && current && wholeBudget.status !== 'ok';
     const safe = budget && current ? safeToSpendPerDay({ budget, spent: totals.spent, upcoming: totals.upcoming, month, today, progress }) : null;
-    const dateText = current ? new Intl.DateTimeFormat(languageCode, { day: 'numeric', month: 'short' }).format(today) : '';
+    const dateText = current ? new Intl.DateTimeFormat(`${languageCode}-u-ca-gregory-nu-latn`, { day: 'numeric', month: 'short' }).format(today) : '';
     const row = 'flex items-baseline text-sm';
     const val = 'mono-num font-medium';
 
     return (
-        <section className="flex flex-col gap-2.5 rounded-3xl bg-forest px-5 pb-[18px] pt-5 text-white" data-testid="month-receipt" aria-label={t('home.spentSoFar')}>
+        <section className="flex flex-col gap-3 rounded-[20px] bg-forest p-5 text-white" data-testid="month-receipt" aria-label={t('home.spentSoFar')}>
             <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[13px] font-semibold uppercase tracking-[.06em] opacity-80">{current ? t('home.spentSoFar') : t('home.spentInMonth')}</span>
+                <span className="text-[13px] font-semibold opacity-80">{current ? t('home.spentSoFar') : t('home.spentInMonth')}</span>
                 {current ? <span className="text-xs opacity-80">{t('home.dateLeft', { date: dateText, count: progress.daysLeft })}</span> : null}
             </div>
-            <div className="flex items-baseline gap-1.5">
-                <Amount value={totals.spent} className="text-[44px] font-semibold leading-none tracking-tight" />
+            <div className="flex flex-wrap items-baseline gap-2">
+                <Amount value={totals.spent} className="text-[clamp(32px,10vw,44px)] font-semibold leading-none tracking-tight" />
                 <span className="font-mono text-lg opacity-80">{currency}</span>
             </div>
             {budget ? (

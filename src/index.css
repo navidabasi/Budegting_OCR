@@ -91,8 +91,12 @@
 }
 
 @layer components {
+    :where(a, button, [role="button"]):focus-visible {
+        @apply outline outline-2 outline-offset-2 outline-forest-ink;
+    }
+
     .btn {
-        @apply px-4 py-2 rounded-lg font-medium transition-colors duration-200 min-h-[44px];
+        @apply px-4 py-2 rounded-[10px] font-medium transition-colors duration-press min-h-[44px];
     }
 
     .btn-primary {
@@ -100,7 +104,7 @@
     }
 
     .btn-secondary {
-        @apply bg-gray-200 text-gray-800 hover:bg-gray-300 active:bg-gray-400 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 dark:active:bg-gray-500;
+        @apply border border-line-strong bg-surface text-ink hover:bg-tint active:bg-mint;
     }
 
     .btn-danger {
@@ -108,7 +112,7 @@
     }
 
     .input {
-        @apply min-h-[44px] w-full border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-0 focus:border-transparent dark:bg-gray-800 dark:border-gray-600 dark:text-white dark:placeholder-gray-400;
+        @apply min-h-[44px] w-full border border-line-strong bg-surface text-ink rounded-[10px] focus:outline-none focus:ring-2 focus:ring-forest-ink focus:ring-offset-0 focus:border-transparent placeholder:text-ink-muted;
         padding: 0.75rem 1rem;
         margin: 0;
     }
@@ -129,7 +133,7 @@
     }
 
     .card {
-        @apply bg-white rounded-lg shadow-md p-4 sm:p-6 w-full dark:bg-gray-800 dark:shadow-gray-900/50;
+        @apply w-full rounded-2xl border border-line bg-surface p-4 text-ink sm:p-6;
     }
 
     /* Input wrapper for focus ring visibility */

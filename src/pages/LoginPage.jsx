@@ -70,7 +70,7 @@ export default function LoginPage() {
 
     return (
         <AuthLayout
-            title={t('auth.login.title')}
+            title={t('auth.landing.title')}
             subtitle={t('auth.login.subtitle')}
         >
             <Card>
@@ -125,9 +125,9 @@ export default function LoginPage() {
                 </div>
 
                 <div className="mt-6 text-center">
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <p className="text-sm text-ink-muted">
                         {t('auth.login.noAccount')}{' '}
-                        <Link to="/register" className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium">
+                        <Link to="/register" className="inline-flex min-h-11 min-w-11 items-center justify-center font-semibold text-forest-ink hover:underline">
                             {t('auth.login.signUp')}
                         </Link>
                     </p>

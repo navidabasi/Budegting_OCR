@@ -225,7 +225,7 @@ export default function ChatPanel({ ctx, month, language, fetchImpl, getToken = 
             data-testid="chat"
         >
             <header className="flex min-h-[44px] items-center justify-between gap-2 desk:border-b desk:border-line desk:px-4 desk:py-2">
-                <h2 className="text-xs font-semibold uppercase tracking-[.06em] text-ink-muted">{t('chat.title')}</h2>
+                <h2 className="text-xs font-semibold text-ink-muted">{t('chat.title')}</h2>
                 {thread.length > 0 ? (
                     <button type="button" onClick={newChat} className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl px-2.5 text-[13px] font-semibold text-forest-ink" data-testid="chat-new">
                         <Plus size={15} aria-hidden="true" />

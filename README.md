@@ -1,7 +1,8 @@
-# Receipt Manager PWA
+# Where My Money Went?
 
-A Progressive Web App (PWA) for managing receipts and expenses with OCR capabilities.
-Try a live demo at: https://budegting-ocr-navidabasis-projects.vercel.app/
+Use this progressive web app to scan receipts and track spending against a monthly or pay-cycle budget. The Home receipt shows spending, upcoming bills and the daily amount left to spend. The signed-out preview uses a fixed example.
+
+[Try the live demo](https://budegting-ocr-navidabasis-projects.vercel.app/)
 
 ## Features
 

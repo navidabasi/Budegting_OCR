@@ -56,8 +56,8 @@ export default function PlanPage() {
 
     return (
         <main className="flex flex-col gap-3 px-5 pb-32 pt-[max(env(safe-area-inset-top),16px)]">
-            <div className="flex items-center justify-between pt-4">
-                <h1 className="font-display text-[28px] font-bold tracking-tight text-ink">{t('plan.title')}</h1>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
+                <h1 className="font-display text-[28px] font-semibold tracking-tight text-ink">{t('plan.title')}</h1>
                 <PeriodSwitcher p={p} />
             </div>
             {TABS.length > 1 ? (
@@ -66,7 +66,7 @@ export default function PlanPage() {
             {tab === 'trips' ? (
                 <>
                     <GroupsOverview groups={data.groups} transactions={data.transactions} period={month} currency={data.currency} limit={6} title={t('groups.planSection')} testId="plan-groups" />
-                    <h2 className="px-0.5 pt-2 font-display text-[17px] font-bold text-ink">{t('groups.sectionTrips')}</h2>
+                    <h2 className="px-0.5 pt-2 font-display text-[17px] font-semibold text-ink">{t('groups.sectionTrips')}</h2>
                     <TripsTab data={data} />
                 </>
             ) : null}

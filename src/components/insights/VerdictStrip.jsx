@@ -34,30 +34,33 @@ export default function VerdictStrip({ figures, narrative, onRetry, onUpdate, ca
     const change = figures.change;
     const up = change !== null && change >= 1;
     const down = change !== null && change <= -1;
+    const headlineHasChange = !data?.verdict && (up || down);
     const savedPct = figures.income > 0 ? Math.round((figures.saved / figures.income) * 100) : null;
-    const label = 'flex min-h-[28px] items-end text-[11px] font-semibold uppercase leading-[14px] tracking-[.04em] opacity-75';
+    const label = 'flex min-h-6 items-end text-xs font-medium leading-tight opacity-75';
     const sub = 'text-[11px] leading-tight opacity-80';
-    const big = 'text-[19px] font-semibold leading-none tracking-tighter md:text-[22px]';
+    const big = 'text-[19px] font-semibold leading-none md:text-[22px]';
     const problem = status === 'offline' ? t('insights.ai.offline') : status === 'notConfigured' || status === 'rateLimit' || status === 'error' ? (status === 'rateLimit' ? t('insights.rateLimit') : t('insights.ai.unavailable')) : null;
 
     return (
-        <section className="flex flex-col gap-3 rounded-3xl bg-forest px-5 pb-4 pt-5 text-white" aria-label={t('insights.verdict.label')} data-testid="verdict">
+        <section className="flex flex-col gap-3 rounded-[20px] bg-forest px-5 pb-4 pt-5 text-white" aria-label={t('insights.verdict.label')} data-testid="verdict">
             <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[13px] font-semibold uppercase tracking-[.06em] opacity-80">{t('insights.verdict.label')}</span>
+                <span className="text-[13px] font-semibold opacity-80">{t('insights.verdict.label')}</span>
                 <span className="shrink-0 text-xs opacity-80">{running ? t('insights.verdict.daysLeft', { count: figures.daysLeft }) : t('insights.verdict.closed')}</span>
             </div>
             <div className="flex flex-col gap-1.5">
-                <h2 className="font-display text-[20px] font-bold leading-snug md:text-[22px]" data-testid="verdict-headline">{headline}</h2>
+                <h2 className="font-display text-pretty text-lg font-medium leading-snug md:text-xl" data-testid="verdict-headline">{headline}</h2>
                 {data?.summary ? <p className="text-sm leading-relaxed opacity-90">{data.summary}</p> : null}
             </div>
-            <dl className="grid grid-cols-[1.25fr_1fr_1fr] gap-2.5 border-t border-white/20 pt-3">
+            <dl className="grid grid-cols-[1.25fr_1fr_1fr] gap-2 border-t border-white/20 pt-3">
                 <div className="flex min-w-0 flex-col gap-1">
                     <dt className={label}>{t('insights.verdict.spent')}</dt>
                     <dd className="flex min-w-0 flex-col gap-1">
                         <Amount value={figures.spent} className={big} />
-                        <span className={`${sub} ${up ? 'text-[#FFD88A] opacity-100' : ''}`} data-testid="verdict-change">
-                            {change === null ? t('insights.verdict.noCompare') : t(running ? 'insights.verdict.vsElapsed' : 'insights.verdict.vsCompleted', { delta: `${up ? '+' : down ? '−' : ''}${money(Math.abs(change))}` })}
-                        </span>
+                        {!headlineHasChange && (
+                            <span className={`${sub} ${up ? 'text-[#FFD88A] opacity-100' : ''}`} data-testid="verdict-change">
+                                {change === null ? t('insights.verdict.noCompare') : t(running ? 'insights.verdict.vsElapsed' : 'insights.verdict.vsCompleted', { delta: `${up ? '+' : down ? '−' : ''}${money(Math.abs(change))}` })}
+                            </span>
+                        )}
                     </dd>
                 </div>
                 <div className="flex min-w-0 flex-col gap-1">

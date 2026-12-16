@@ -93,7 +93,7 @@ describe('Activity filters (pass 3)', () => {
         await click(document.querySelector('[data-testid="filter-apply"]'));
         await until(() => all('[data-testid="transaction-row"]').length === 2);
         const chips = all('[data-testid="active-filter"]').map((c) => c.textContent);
-        expect(chips).toEqual(['Debts', '20 € – 60 €']);
+        expect(chips).toEqual(['Debts', '20\u00a0€ – 60\u00a0€']);
         expect(document.querySelector('[data-testid="chip-filters"]').textContent).toBe('Filters · 2');
         await click(all('[data-testid="active-filter"]')[0]);
         await until(() => all('[data-testid="transaction-row"]').length === 4);

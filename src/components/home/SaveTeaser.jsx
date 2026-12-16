@@ -14,7 +14,7 @@ export default function SaveTeaser({ opportunities = [], periodSpec }) {
     const date = (d) => new Intl.DateTimeFormat(`${languageCode}-u-ca-gregory-nu-latn`, { day: 'numeric', month: 'short' }).format(new Date(`${d}T00:00:00`));
     const top = opportunityText(opportunities[0], { t, money, localizeCategory, date });
     return (
-        <Link to={periodSpec ? `/insights?m=${encodeURIComponent(periodSpec)}` : '/insights'} className="flex items-start gap-3 rounded-[20px] bg-surface px-4 py-3.5 text-ink shadow-[0_1px_2px_rgba(16,33,27,.06)] dark:shadow-none dark:ring-1 dark:ring-line" data-testid="save-teaser">
+        <Link to={periodSpec ? `/insights?m=${encodeURIComponent(periodSpec)}` : '/insights'} className="flex items-start gap-3 rounded-[20px] bg-surface px-4 py-4 text-ink shadow-[0_1px_2px_rgba(16,33,27,.06)] dark:shadow-none dark:ring-1 dark:ring-line" data-testid="save-teaser">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint text-forest-ink">
                 <PiggyBank size={18} aria-hidden="true" />
             </span>
@@ -23,7 +23,7 @@ export default function SaveTeaser({ opportunities = [], periodSpec }) {
                     <span className="text-[15px] font-semibold leading-snug">{t('home.saveTeaser.title')}</span>
                     <span className="text-xs font-semibold text-forest-ink">{total > 0 ? t('home.saveTeaser.amount', { count: opportunities.length, amount: short(total) }) : t('home.saveTeaser.count', { count: opportunities.length })}</span>
                 </span>
-                <span className="text-[13px] leading-snug text-ink-muted">{top.title}</span>
+                <span className="text-pretty text-[13px] leading-snug text-ink-muted">{top.title}</span>
             </span>
             <ChevronRight size={18} aria-hidden="true" className={`mt-2 shrink-0 text-ink-faint ${isRtl ? 'rotate-180' : ''}`} />
         </Link>

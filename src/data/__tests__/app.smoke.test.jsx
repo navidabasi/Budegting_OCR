@@ -66,7 +66,7 @@ describe('App smoke (offline, local mirror)', () => {
         await saveSettings('u1', { defaultCurrency: 'EUR', languageCode: 'en' });
         await createTransaction({ userId: 'u1', merchant: 'Esselunga Smoke', total: 42.1, date: '2026-11-08', category: 'Groceries' });
 
-        const { el, root } = await renderApp('/activity', 'Esselunga Smoke');
+        const { el, root } = await renderApp('/activity?m=2026-11', 'Esselunga Smoke');
         expect(el.textContent).toContain('Esselunga Smoke');
         await act(async () => root.unmount());
     });
@@ -125,7 +125,10 @@ describe('App smoke (offline, local mirror)', () => {
     it('renders the landing page when signed out', async () => {
         useAppStore.setState({ currentUser: null, isAuthenticated: false });
         const { el, root } = await renderApp('/');
-        expect(el.textContent.length).toBeGreaterThan(20);
+        expect(el.querySelector('figure [data-testid="month-receipt"]')).toBeTruthy();
+        expect(el.querySelector('figcaption').textContent).toContain('December 2026');
+        expect(el.querySelector('a[href="/login"]')).toBeTruthy();
+        expect(el.querySelector('a[href="/register"]')).toBeTruthy();
         await act(async () => root.unmount());
     });
 });

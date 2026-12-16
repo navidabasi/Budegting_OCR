@@ -1,4 +1,4 @@
-import { Home, ListFilter, PieChart, Plus, Sparkles } from 'lucide-react';
+import { Home, ListFilter, PieChart, Plus, LineChart } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useAppStore } from '../../store/appStore';
 import { useTranslation } from '../../languages/useTranslation';
@@ -44,14 +44,14 @@ export default function BottomNav() {
                         type="button"
                         onClick={() => setAddReceiptModalOpen(true)}
                         aria-label={t('navigation.addReceipt')}
-                        className="flex h-11 w-14 items-center justify-center rounded-2xl bg-forest text-white shadow-[0_3px_10px_rgba(0,87,63,.28)] transition-transform duration-press ease-out active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-ink"
+                        className="flex h-11 w-14 items-center justify-center rounded-2xl bg-forest text-white shadow-sm dark:shadow-none transition-transform duration-press ease-out active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-ink"
                         data-testid="nav-add"
                     >
                         <Plus size={26} strokeWidth={2.4} aria-hidden="true" />
                     </button>
                 </span>
                 {link('/plan', PieChart, t('nav.budgets'), pathname.startsWith('/plan'))}
-                {link('/insights', Sparkles, t('nav.insights'), pathname.startsWith('/insights'))}
+                {link('/insights', LineChart, t('nav.insights'), pathname.startsWith('/insights'))}
             </div>
         </nav>
     );
