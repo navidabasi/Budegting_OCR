@@ -15,7 +15,7 @@ export default function SaveTeaser({ opportunities = [], periodSpec }) {
     const top = opportunityText(opportunities[0], { t, money, localizeCategory, date });
     return (
         <Link to={periodSpec ? `/insights?m=${encodeURIComponent(periodSpec)}` : '/insights'} className="flex items-start gap-3 rounded-[20px] bg-surface px-4 py-4 text-ink shadow-[0_1px_2px_rgba(16,33,27,.06)] dark:shadow-none dark:ring-1 dark:ring-line" data-testid="save-teaser">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint text-forest-ink">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint text-pink-600 dark:text-pink-300">
                 <PiggyBank size={18} aria-hidden="true" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
