@@ -119,6 +119,31 @@ describe('Activity filters (pass 3)', () => {
         expect(all('[data-testid="recent-search"]').map((c) => c.textContent)).toEqual(['debts']);
     });
 
+    it('uses the toolbar for search and restores its actions on Enter or Escape', async () => {
+        await seed();
+        await createTransaction({ userId: U, merchant: 'Misc', total: 14, date: d(0), category: 'Other' });
+        await mount('/activity?m=all');
+        await until(() => rowsText().length === 7);
+        const toolbar = document.querySelector('[data-testid="activity-toolbar"]');
+        const search = () => toolbar.querySelector('[data-testid="activity-search"]');
+        const open = () => click(toolbar.querySelector('button[aria-label="Search"]'));
+        expect(search()).toBeNull();
+        expect(toolbar.querySelector('[data-testid="categorise-ai"]')).toBeTruthy();
+        await open();
+        expect(toolbar.querySelector('[data-testid="view-button"]')).toBeNull();
+        await act(async () => fireEvent.change(search(), { target: { value: 'Lidl' } }));
+        await until(() => rowsText().length === 1);
+        await act(async () => fireEvent.keyDown(search(), { key: 'Enter' }));
+        expect(search()).toBeNull();
+        expect(toolbar.querySelector('[data-testid="view-button"]')).toBeTruthy();
+        expect(rowsText()[0]).toContain('Lidl');
+        await open();
+        expect(search().value).toBe('Lidl');
+        await act(async () => fireEvent.keyDown(search(), { key: 'Escape' }));
+        await until(() => rowsText().length === 7);
+        expect(search()).toBeNull();
+    });
+
     it('saved views are stored in the synced prefs and applied from a chip', async () => {
         await seed();
         await mount('/activity?m=all');

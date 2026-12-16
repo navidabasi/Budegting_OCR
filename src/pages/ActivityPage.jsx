@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ConversionNote from '../components/common/ConversionNote';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowUpDown, Bookmark, Clock, Search, SlidersHorizontal, Sparkles, Tags, X } from 'lucide-react';
+import { Bookmark, Clock, SlidersHorizontal } from 'lucide-react';
 import FilterSheet from '../components/activity/FilterSheet';
 import ActiveFilters from '../components/activity/ActiveFilters';
 import { useFilterLabel } from '../components/activity/useFilterLabel';
@@ -11,8 +11,8 @@ import ViewSheet from '../components/activity/ViewSheet';
 import { useUserPrefs } from '../hooks/useUserPrefs';
 import { useDeviceState } from '../hooks/useDeviceState';
 import { splitGroups } from '../utils/groupStats';
-import { Link } from 'react-router-dom';
-import { Chip, ChipRow, IconButton, Sheet } from '../components/ui';
+import ActivityToolbar from '../components/activity/ActivityToolbar';
+import { Chip, ChipRow, Sheet } from '../components/ui';
 import DayGroup from '../components/activity/DayGroup';
 import FilterBar from '../components/activity/FilterBar';
 import MonthStrip from '../components/activity/MonthStrip';
@@ -69,7 +69,7 @@ export default function ActivityPage() {
     const { toReceiptDetail } = useReceiptNavigation();
     const { seedDemoData } = useDemoData();
 
-    const [searchOpen, setSearchOpen] = useState(!!searchParams.get('q'));
+    const [searchOpen, setSearchOpen] = useState(false);
     const [sortOpen, setSortOpen] = useState(false);
     const [filtersOpen, setFiltersOpen] = useState(false);
     const [picker, setPicker] = useState(null);
@@ -285,52 +285,17 @@ export default function ActivityPage() {
         <div className={split ? 'flex h-[100dvh] overflow-hidden' : ''} data-testid="activity-layout" data-layout={bp}>
         <main
             ref={onPaneRef}
-            className={split ? `relative flex min-w-0 flex-col pt-3 ${desk ? 'flex-1' : 'w-[min(420px,46vw)] shrink-0 overflow-y-auto border-e border-line pb-28'}` : 'pb-32 pt-[max(env(safe-area-inset-top),16px)]'}
+            className={split ? `relative flex min-w-0 flex-col pt-4 ${desk ? 'flex-1' : 'w-[min(420px,46vw)] shrink-0 overflow-y-auto border-e border-line pb-28'}` : 'pb-32 pt-[max(env(safe-area-inset-top),16px)]'}
         >
-            <div className="flex items-center justify-between gap-2 px-5 pb-1 pt-4">
-                <h1 className="min-w-0 truncate font-display text-[28px] font-semibold tracking-tight text-ink">{t('nav.activity')}</h1>
-                <div className="flex shrink-0 gap-2">
-                    <IconButton label={t('activity.search')} icon={Search} variant="surface" aria-pressed={searchOpen} onClick={() => setSearchOpen((o) => !o)} />
-                    <IconButton label={t('activity.view')} icon={ArrowUpDown} variant="surface" onClick={() => setSortOpen(true)} data-testid="view-button" />
-                    <Link to="/groups" className="inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-surface px-3 text-sm font-semibold text-ink shadow-[0_1px_2px_rgba(16,33,27,.08)] dark:ring-1 dark:ring-line" data-testid="groups-link">
-                        <Tags size={17} aria-hidden="true" />
-                        {t('receipts.page.groups')}
-                    </Link>
-                </div>
-            </div>
-
-            {searchOpen ? (
-                <div className="flex flex-col gap-1.5 px-5 pb-1 pt-2">
-                    <div className="flex items-center gap-2">
-                        <input
-                            type="search"
-                            autoFocus
-                            inputMode="search"
-                            enterKeyHint="search"
-                            aria-label={t('activity.search')}
-                            placeholder={t('filters.searchPlaceholder')}
-                            value={filters.q}
-                            onChange={(e) => setFilters({ q: e.target.value })}
-                            onBlur={rememberSearch}
-                            onKeyDown={(e) => e.key === 'Enter' && (rememberSearch(), e.currentTarget.blur())}
-                            className="no-native-clear h-11 min-w-0 flex-1 rounded-[14px] border border-line-strong bg-surface px-3.5 text-base text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-forest-ink"
-                            data-testid="activity-search"
-                        />
-                        <IconButton label={t('activity.clear')} icon={X} onClick={() => { setFilters({ q: '' }); setSearchOpen(false); }} />
-                    </div>
-                    {!filters.q && Array.isArray(recentSearches) && recentSearches.length > 0 ? (
-                        <ChipRow className="pb-0.5" >
-                            {recentSearches.map((q) => (
-                                <Chip key={q} size="sm" icon={Clock} onClick={() => setFilters({ q })} data-testid="recent-search">
-                                    {q}
-                                </Chip>
-                            ))}
-                        </ChipRow>
-                    ) : !filters.q ? (
-                        <p className="px-1 text-xs text-ink-muted">{t('filters.searchHint')}</p>
-                    ) : null}
-                </div>
-            ) : null}
+            <ActivityToolbar
+                searching={searchOpen}
+                onSearching={setSearchOpen}
+                query={filters.q}
+                onQuery={(q) => setFilters({ q })}
+                onRemember={rememberSearch}
+                onView={() => setSortOpen(true)}
+                onCategorise={counts.uncategorised > 0 ? () => setAiOpen(true) : null}
+            />
 
             <div className="px-5">
                 <SyncChip className="mb-1" />
@@ -358,19 +323,24 @@ export default function ActivityPage() {
                     picker={picker}
                     onPicker={setPicker}
                     leading={
-                        <Chip size="sm" icon={SlidersHorizontal} selected={descriptors.length > 0} onClick={() => setFiltersOpen(true)} data-testid="chip-filters">
-                            {descriptors.length ? t('filters.chipCount', { count: descriptors.length }) : t('filters.chip')}
-                        </Chip>
+                        <>
+                            <Chip size="sm" icon={SlidersHorizontal} selected={hasFilters} onClick={() => setFiltersOpen(true)} data-testid="chip-filters">
+                                {hasFilters ? t('filters.chipCount', { count: descriptors.length }) : t('filters.chip')}
+                            </Chip>
+                            {searchOpen && !filters.q && Array.isArray(recentSearches) && recentSearches.map((q) => (
+                                <Chip key={q} size="sm" icon={Clock} onClick={() => setFilters({ q })} data-testid="recent-search">
+                                    {q}
+                                </Chip>
+                            ))}
+                            <ActiveFilters
+                                descriptors={searchOpen ? descriptors.filter((d) => d.kind !== 'search') : descriptors}
+                                labelOf={labelOf}
+                                onRemove={(d) => setFilters(d.patch)}
+                                onClearAll={() => setFilters(clearedFilters(filters))}
+                            />
+                        </>
                     }
                 />
-                <ActiveFilters descriptors={descriptors} labelOf={labelOf} onRemove={(d) => setFilters(d.patch)} onClearAll={() => setFilters(clearedFilters(filters))} />
-                {counts.uncategorised > 0 ? (
-                    <div className="pb-2">
-                        <Chip size="sm" tone="suggested" icon={Sparkles} onClick={() => setAiOpen(true)} data-testid="categorise-ai">
-                            {t('categorise.action')}
-                        </Chip>
-                    </div>
-                ) : null}
                 <ConversionNote transactions={filtered} className="mb-1 px-1" />
                 <MonthStrip count={summary.count} income={summary.income} expense={summary.expense} expenseShare={summary.expenseShare} currency={defaultCurrency} />
             </div>
